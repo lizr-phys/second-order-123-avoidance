@@ -1,0 +1,811 @@
+% Compile with tectonic second-order.tex or run pdflatex twice.
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The second-order growth rate of 123-avoiding permutations with bounded adjacent differences},
+  pdfauthor={Zhuoran Li},
+  pdfkeywords={pattern avoidance, asymptotic enumeration, Brownian motion, Lean}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\I}{\mathcal I}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\repo}{https://github.com/lizr-phys/second-order-123-avoidance}
+\newcommand{\Law}{\mathsf P}
+\newcommand{\sd}{\mathrel{\Rightarrow}}
+\DeclareMathOperator{\spr}{spr}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.5em}
+\begin{document}
+
+\title[Bounded jumps in $123$-avoiding permutations]{The second-order growth rate of $123$-avoiding permutations with bounded adjacent differences}
+\author{Zhuoran Li}
+\date{December 19, 2026}
+\subjclass[2020]{Primary 05A16, Secondary 05A05, 60F17}
+\keywords{Pattern avoidance, bounded jumps, asymptotic enumeration, Brownian motion, Pitman transform}
+\begin{abstract}
+Let $\rho_m$ be the exponential growth rate of permutations avoiding $123$
+whose consecutive values differ by at most $m$. We prove that
+$m^{5/2}(\rho_m-4+16\pi^2/m^2)$ converges to $32\pi^2\beta$, where
+$\beta$ is strictly positive. We express $\beta$ as the negative mean of
+a supremum involving a two-sided Brownian motion and an independent
+Pitman transform. The proof cuts a marked walk at its first maximum.
+Two fixed auxiliary strips let us sum over the possible heights before
+passing to the Brownian limit. A separate comparison of shifted walks
+determines the sign of the coefficient. The accompanying Lean 4 development
+starts from the finite permutation count and proves the expansion.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and main result}
+For $\pi\in S_n$ put $J(\pi)=\max_{1\le i<n}|\pi_{i+1}-\pi_i|$, taking
+the empty maximum to be zero. Let $a_{n,m}$ count the permutations
+with $J(\pi)\le m$ and no indices $i<j<k$ for which
+$\pi_i<\pi_j<\pi_k$. For each integer $m\ge1$ put
+$\rho_m=\lim_{n\to\infty}a_{n,m}^{1/n}$. Nadler
+\cite[Section 9.4]{nadler} asked how fast $\rho_m$ approaches the Catalan
+growth constant $4$. Z. He \cite{he} proved that $4-\rho_m\sim16\pi^2/m^2$.
+Schubr \cite{schubr} bounded the error by
+$O(m^{-5/2}\sqrt{\log m})$. Section 9 of the first version of that paper
+suggested studying fluctuations around four times the local height to
+find a second term. We carry out this analysis and identify the limit.
+
+Let $B,G$ be independent two-sided standard Brownian motions. For each
+process the two half-lines are independent copies started at zero.
+Define
+\begin{align}
+ R(t)&=2\max_{s\in[\min(0,t),\max(0,t)]}G(s)-G(t),\notag\\
+ Y_\pm(t)&=-R(t)-R(t\pm1)+B(t\pm1)-B(t),\notag\\
+ W&=\tfrac12\sup_{t\in\R}\bigl(Y_+(t)+Y_-(t)\bigr).
+ \label{eq:W}
+\end{align}
+Both terms in the supremum are evaluated at the same time. This
+constraint determines the sign of the correction.
+
+\begin{theorem}\label{thm:main}
+The random variable $W$ is integrable and $\beta=-\E W>0$. As $m\to\infty$
+through the positive integers,
+\begin{equation}\label{eq:main}
+ \boxed{\displaystyle
+ \rho_m=4-\frac{16\pi^2}{m^2}+\frac{32\pi^2\beta}{m^{5/2}}
+          +o(m^{-5/2}).}
+\end{equation}
+\end{theorem}
+
+In particular, the approximation $4-16\pi^2/m^2$ eventually underestimates
+$\rho_m$. No numerical estimate of $\beta$ is needed. The theorem concerns
+successive limits and makes no uniform assertion for $m=m(n)$.
+
+The mechanism behind the exponent is a displacement of order $\sqrt m$
+in a strip of width about $m/4$. In the auxiliary strips the normalized mass
+at a prescribed peak height and time is asymptotic to $32\pi^2/m^3$ on a
+block of $m^2$ steps. At a given time the admissible heights depend on
+the local fluctuations of the walk. We calculate the gains above the
+reference strip and the losses inside it separately. This also handles
+the strict inequality at a rejected height.
+
+\section{Encoding and localization}\label{sec:local}
+We label positions and values from $0$ to $n-1$. All prefix sums at $i$
+exclude letter $i$. Complement the values to obtain the $321$-avoiding
+permutation $\sigma_i=n-1-\pi_i$, and put
+\[
+ p_i=\one_{\{\sigma_i>i\}},\qquad q_{\sigma_i}=p_i,\qquad
+ P_i=\sum_{a<i}p_a,\quad Q_i=\sum_{a<i}q_a,\quad H_i=P_i-Q_i.
+\]
+We use the decomposition into two increasing subsequences
+\cite{reifegerste} and the strip encoding of \cite{schubr}.
+An inversion among excedances would have a still smaller entry after
+its second member, by counting the earlier positions. An inversion
+among nonexcedances would have a larger entry before its first member.
+Either would give $321$. Hence $\sigma$ matches the ones of $p$ in
+order to the ones of $q$, and likewise for zeros. The resulting words are characterized by
+\begin{equation}\label{eq:legal}
+ H_n=0,\qquad Q_{i+1}\le P_i\quad(0\le i<n).
+\end{equation}
+Indeed, each marked value must come from a strictly earlier position.
+Conversely, these inequalities put every matched one strictly to the
+right and every matched zero weakly to the left. The two increasing
+subsequences rule out $321$.
+
+Set $O_i=i-2Q_i$, $V_i=2P_i-i$ and $Z_i=O_i-H_i$. Then
+$2H=V+O$ and $(\Delta H,\Delta Z)$ ranges over the four signed coordinate
+vectors, each with weight $1/4$ under the uniform word law.
+The local rule in \eqref{eq:legal} forbids a negative height and the
+step $(0,-1)$ at height zero. For a block starting at $x$ it reads
+$Q_{i+1}\le x+P_i$. We call this rule legality.
+
+Equality of the ranks of matched letters gives the exact formula
+\begin{equation}\label{eq:disp}
+ d_i=|\sigma_i-i|=2H_i+O_{\sigma_i}-O_i.
+\end{equation}
+For a one there are $H_i$ ones of $q$ in $[i,\sigma_i)$, and for a zero
+there are $H_i$ zeros in $[\sigma_i,i)$. If $J\le m$, every $d_i\le m+1$.
+Indeed, displacements increase weakly on a run of ones and decrease
+weakly on a run of zeros. A run of ones ends before a zero, and at
+this transition $d_j+d_{j+1}-1\le m$. An initial run of zeros has zero
+displacement. The $H_i$ values matched from positions before $i$ to
+values at least $i$ then imply $H_i\le m+1$.
+
+For completeness, the growth limit exists by an elementary splitting
+argument. Split an admissible $\sigma$ after $k$ positions and standardize
+each part. This preserves avoidance and can only shorten jumps. The
+displacement bound confines ambiguity in the set of values assigned to
+the first part to at most $2(m+1)$ consecutive values about $k$.
+Consequently $a_{k+l,m}\le 2^{2(m+1)}a_{k,m}a_{l,m}$. Applying the
+subadditive lemma to $\log a_{n,m}+2(m+1)\log 2$ proves existence,
+since the decreasing permutation is always counted.
+
+\subsection{Two scales of regularity}
+For the rest of the paper let
+\begin{gather*}
+ L=m^2,\quad r=\lfloor m/2\rfloor,\quad b=\lfloor m/4\rfloor,\quad
+ j=\lceil m^{1/5}\rceil,\quad t=j^3,\quad u=j^2,\\
+ D=20t,\quad h_\pm=b\pm D,\quad \delta=20u,\quad
+ \eps=(m+1)^{-5}.
+\end{gather*}
+We use $u=o(\sqrt m)$, $\sqrt m=o(t)$ and
+$\sqrt m(t/m)^2\to0$. In a block of length $L$ let
+$\I=[4m,L-4m]\cap\Z$. The height includes the initial level of the block.
+Define
+\begin{align}
+ F_i&=4H_i+O_{i+r}-2O_i+O_{i-r}
+     =2V_i+O_{i+r}+O_{i-r},\qquad F_*=\max_{i\in\I}F_i .
+ \label{eq:score}
+\end{align}
+Here $V$ includes twice the initial level when the block is read alone.
+
+Call a block good if the increments of both $H$ and $O$ have absolute
+value at most $t$ on every interval of length at most $10m$ and at most
+$u$ on every interval of length at most $100t$. In addition, for each
+$i\in\I$ require a transition $p_a=1,p_{a+1}=0$ with both indices within
+$2u$ of $i$. The total weight of bad words is at most $\eps/2$ for large
+$m$. The exponential moment bound for sums of centered increments in
+$[-1,1]$ gives at most $2\exp(-z^2/(2s))$ at length $s$ and threshold $z$.
+There are at most $(L+1)^2$ intervals. Failure of the transition condition
+forces a constant run of at least $u$ letters, with probability at most
+$2L\,2^{-u}$. Both $t^2/m$ and $u^2/t$ grow as positive powers of $m$.
+
+\begin{lemma}\label{lem:local}
+In an admissible permutation each good block has maximum height at most
+$h_+$ and satisfies $F_*\le m+\delta$. Conversely, a legal word returning
+from zero to zero is admissible if it is a concatenation of good blocks
+with both endpoints at most $h_-$, maximum height at most $h_+$ and
+$F_*\le m-\delta$ in every block.
+\end{lemma}
+\begin{proof}
+For necessity, take the transition near $i$. By \eqref{eq:disp} and
+$d_a,d_{a+1}\le m+1$ the two displacements differ from twice their
+respective heights by at most $t$. The transition bound gives
+$4H_i\le m+1+2t+4u$. Within $4m$ of the block ends the height can
+increase by at most another $t$, giving the claimed ceiling.
+
+If $H_i\le b-5t$ then $F_i\le4H_i+2t$. Otherwise the two displacements
+are within $50t$ of $r$ for large $m$, by the ceiling estimate and
+\eqref{eq:disp}. Their matched locations are within $60t$ of $i+r$ and
+$i-r$. Replacing the matched locations and the two base points in
+\eqref{eq:disp} by these fixed locations and $i$ costs at most $8u$ in
+the sum, by the short interval bounds. Thus $F_i\le m+1+8u$.
+
+For sufficiency, any interval of length at most $2m$ crossing a block
+boundary has oscillation at most $2t$ in both coordinates. A displacement
+of at least $2m$ would contain a segment of length $2m$ with at least
+$m-t>h_+$ letters of each type in $q$, contradicting the rank count.
+Hence $|d_i-2H_i|\le2t$. For adjacent letters of the same type their
+values differ by at most $1+\max d_i<m$. For opposite types the bound
+is $1+d_i+d_{i+1}$. This suffices when $H_i\le b-5t$. If $H_i>b-5t$,
+the end conditions put $i$ in the interior of one block. The preceding
+replacement now applies in either order, giving
+$d_i+d_{i+1}\le F_i+8u\le m-12u$. This includes all pairs straddling
+block boundaries.
+\end{proof}
+
+
+\section{The strip and the first variation}\label{sec:strip}
+Let $T_h$ be the matrix of legal steps confined to $[0,h]$. Its two
+off-diagonals are $1/4$ and its diagonal is $1/2$, except at zero where
+it is $1/4$. Put $\theta_h=\pi/(2h+3)$. An orthonormal eigenbasis and the
+corresponding eigenvalues are
+\begin{equation}\label{eq:spectrum}
+ v_{h,a}(x)=\frac{2\sin((2x+1)a\theta_h)}{\sqrt{2h+3}},
+ \qquad \lambda_{h,a}=\cos^2(a\theta_h),\qquad 1\le a\le h+1 .
+\end{equation}
+The sine recurrence has boundary values $v(-1)=-v(0)$ and $v(h+1)=0$.
+Summing the squared sines gives $(2h+3)/4$ before normalization.
+We omit $a$ when it equals one. Matrices and vectors on smaller strips
+are extended by zero to $[0,m+1]$.
+
+Let $K_-$ count legal good blocks with endpoints in $[0,h_-]$, maximum
+at most $h_+$ and $F_*\le m-\delta$. Each word has weight $4^{-L}$.
+For $K_+$ use all legal blocks with endpoints in $[0,m+1]$, imposing
+the ceiling $h_+$ and the test $F_*\le m+\delta$ only on good blocks.
+Add $\eps/2$ to each entry of $K_+$. Lemma~\ref{lem:local} gives
+\[
+ (K_-^N)_{00}\le 4^{-NL}a_{NL,m}\le (K_+^N)_{00}.
+\]
+Writing $\mathbf J$ for the all-ones matrix, entrywise we have
+\begin{equation}\label{eq:bracket}
+ T_{h_-}^L-\eps\mathbf J\ \le K_\pm\ \le T_{h_+}^L+\eps\mathbf J .
+\end{equation}
+Indeed a good block staying below $h_-$ passes the stronger test since
+$F_i\le4h_-+2t$. A bad word contributes at most its free probability.
+
+\begin{lemma}\label{lem:perturb}
+Write $A=T_b^L$, $v=v_b$ and $\Lambda=\lambda_b^L$. Then
+\begin{align}
+ \spr(K_-)&\le(\rho_m/4)^L\le\spr(K_+),\label{eq:pf}\\
+ \spr(K_\pm)&=\Lambda+\ip{v}{(K_\pm-A)v}+o(m^{-1/2}).
+ \label{eq:linear}
+\end{align}
+\end{lemma}
+\begin{proof}
+On $[0,h_-]$ each entry of $T_{h_-}^L$ is at least $c m^{-3}$ for a
+constant $c>0$. Indeed, at $h=h_-$ the absolute ratio of the $a$th
+spectral summand to the first is at most
+$a^2\exp(-L(a^2-1)\theta_h^2)$, using $|\sin(ax)|\le a\sin x$ for
+$0\le x\le\pi$ and $\tan x\ge x$ on $[0,\pi/2)$. The sum for $a\ge2$
+is eventually below $1/2$, since $L\theta_h^2\to4\pi^2$.
+The smallest coordinate of $v_h$ is at least $c' m^{-3/2}$ and
+$\lambda_h^L\to e^{-4\pi^2}$. Thus $K_-$ is positive on its active
+strip and $K_+$ is positive everywhere. Taking $N$th roots and applying
+Perron--Frobenius gives \eqref{eq:pf}.
+
+We record a direct norm estimate. Uniformly for $h_-\le h<h_+$ and
+$1\le a\le h+1$, comparison of the sine coordinates gives
+\[
+ \|v_{h+1,a}-v_{h,a}\|_2\le Ca/m,\qquad
+ |\lambda_{h+1,a}^L-\lambda_{h,a}^L|
+        \le C a^2 e^{-c a^2}/m.
+\]
+For the first estimate the common coordinates differ by $O(a m^{-3/2})$,
+and the new coordinate has the same bound by proximity to $a\pi$.
+For the second estimate differentiate $\cos^{2L}(a\theta_h)$ in $h$
+using $|(a\theta_h)'|=O(a/m^2)$ and
+$\cos^{2L-1}(a\theta_h)\le e^{-c a^2}$. Each rank-one projection changes
+in norm by at most twice the change of its unit vector, and its weight
+is $O(e^{-c a^2})$. The new frequency contributes $O(e^{-c m^2})$.
+Summing first over $a$ and then over widths gives
+$\|T_{h_+}^L-T_{h_-}^L\|=O(t/m)$ in Euclidean operator norm.
+
+By monotonicity and \eqref{eq:bracket} the entrywise absolute value of
+$E=K_\pm-A$ is bounded by $T_{h_+}^L-T_{h_-}^L+\eps\mathbf J$. Testing
+against the coordinatewise absolute values of unit vectors gives
+$\|E\|=O(t/m)$. The Perron root $\mu$ tends to $e^{-4\pi^2}$, by the
+norm upper bound and the lower bound
+$(1-O(m^3\eps))\lambda_{h_-}^L$ from the entrywise estimate above.
+The other eigenvalues of $A$ are at most $\lambda_{b,2}^L\to e^{-16\pi^2}$.
+Write a nonnegative unit right Perron vector as $\alpha v+w$ with
+$w\perp v$. Projecting the eigenvalue equation onto $v^\perp$ gives
+$\|w\|=O(\|E\|)$, since the inverse of $\mu I-A$ on that subspace stays
+bounded. Then $\alpha\to1$, and projection onto $v$ gives
+$\mu=\Lambda+\ip{v}{Ev}+O(\|E\|^2)$. This proves \eqref{eq:linear}
+because $\sqrt m(t/m)^2\to0$. Symmetry of $K_\pm$ is unnecessary.
+\end{proof}
+
+\section{Cutting a block at its first maximum}\label{sec:peak}
+We now evaluate the two quadratic forms. We sum over height for each
+word, then average the resulting gain or loss over the words.
+
+\subsection{The outward paths}
+Use the uniform measure on words, initially without a lower boundary.
+Let $S$ denote the walk of height increments started at zero. Its maximum
+is $P$, first reached at time $\tau$. If the absolute peak is $k$, the
+initial level has to be $x=k-P$ and the final level is $y=x+S_L$.
+Thus there is at most one choice of initial level per word and peak
+height. Write $v_b^c(x)=v_b(x)\one_{\{0\le x\le c\}}$, taking the
+extended vector to be zero also at negative arguments. Put $c_-=h_-$
+and $c_+=b$. Up to an error $O((m+2)^2\eps)$ the quadratic form for
+sign $\sigma\in\{-,+\}$ equals the free expectation of
+\begin{equation}\label{eq:book}
+ \sum_{h_-<k\le h_+}\one_{\{\text{legal from }x\}}
+ \left[
+   v_b^{c_\sigma}(x)v_b^{c_\sigma}(y)\one_{\{F_*\le m+\sigma\delta\}}
+   -v_b(x)v_b(y)\one_{\{k\le b\}}
+ \right].
+\end{equation}
+Here $\sigma\delta$ means $-\delta$ or $+\delta$. On good words the
+terms below or at $h_-$ cancel exactly, and those above $h_+$ vanish.
+On all words one may replace the block test below or at $h_-$ by
+automatic acceptance. These changes and the added entries of $K_+$
+cost at most $\eps$ per entry. The stated error follows from $|v_b|\le2$.
+
+Suppose $\tau=l+1\ge1$, and put $n=L-1-l$. The step into the peak is
+upward. Delete it, read the preceding $l$ steps backwards and read the
+following $n$ steps forwards. In terms of the independent sign increments
+$(\Delta V,\Delta O)$ use unchanged signs on the left and negate both
+on the right. For either outward word let $C_1,C_2$ be the two partial
+sums, and put
+\[
+ d=(C_1+C_2)/2,\qquad z=(C_1-C_2)/2.
+\]
+For a negative argument use the left path at its absolute value, and
+for a nonnegative argument use the right path. Both paths start at zero.
+The first-maximum condition is precisely $d\ge0$ on both sides and
+the specified central step. In absolute heights the two paths start at
+$k-1$ and $k$, respectively, and move down by the indicated distances.
+
+For $s=i-\tau$ with $i\in\I$, let
+\begin{align}
+ U_r(s)&=-C_1(s)-\tfrac12\{C_2(s+r)+C_2(s-r)\},\notag\\
+ M&=\max_{i\in\I} U_r(i-\tau).
+ \label{eq:M}
+\end{align}
+The deleted step changes a coordinate difference from the peak on
+the left from $C_a(-j)$ to $1+C_a(-(j-1))$. The difference is zero
+or two. On the right the coordinates are exact. Substitution in
+\eqref{eq:score} therefore yields
+\begin{equation}\label{eq:shift}
+ 4k+2M-8\le F_*\le 4k+2M.
+\end{equation}
+All required arguments are available even when $\tau$ is near an end,
+because $\I$ leaves $4m$ steps of clearance.
+
+\subsection{Two fixed ceilings}
+For an outward path $w$ of length $a$ define
+\[
+ E_h(w)=\one_{\{\text{admissible in the auxiliary strip}\}}\,
+              v_h(h-d_a).
+\]
+Here the auxiliary height $h-d$ must remain in $[0,h]$. At height zero
+the horizontal step with $(\Delta C_1,\Delta C_2)=(-1,1)$ is forbidden.
+This convention gives one surviving horizontal letter at zero. Only
+the number of such letters enters the unmarked matrix $T_h$.
+For a pair of paths set $D_h=E_h(w_{\rm left})E_h(w_{\rm right})$.
+Use the same two fixed heights throughout the sum over $k$,
+\[
+ H_{\rm s}=h_--1,\qquad H_{\rm b}=h_++1 .
+\]
+
+\begin{lemma}\label{lem:weights}
+For $h_-<k\le h_+$, $c\in\{h_-,b\}$ and $\tau\ge1$, put
+$A_c=\one_{\{\text{legal from }x\}}v_b^c(x)v_b^c(y)$. Uniformly in
+the word and in $k$,
+\[
+ D_{H_{\rm s}}-O(t/m^2)\le A_c\le D_{H_{\rm b}}+O(t/m^2),
+ \qquad |A_b-A_{h_-}|=O(t/m^2).
+\]
+\end{lemma}
+\begin{proof}
+Admissibility in the smaller strip implies strictly positive original
+heights, since $k-1\ge h_->H_{\rm s}$. Conversely, a legal original
+path starting at a nonnegative height gives strictly positive auxiliary
+heights at $H_{\rm b}$. Thus we do not need to identify the labels at the
+lower boundary upon reversal. If $x<0$ the original endpoint weight
+vanishes.
+
+It remains to compare products of sine coordinates. The relevant pairs
+of endpoints are $k-1-d_l,k-d_n$ and $h-d_l,h-d_n$. Widths and endpoint
+positions change by $O(t)$. In their common range the phases
+$(2x+1)\pi/(2b+3)$ change by $O(t/m)$ and the normalizing factors
+by $O(t m^{-3/2})$. If a cutoff discards one coordinate, the other
+is either zero or within $O(t)$ of a boundary, where its magnitude
+is $O(t m^{-3/2})$. All coordinates are $O(m^{-1/2})$, proving the
+product estimates.
+\end{proof}
+
+If $\tau=0$ then $x=k>h_-$ and the product in \eqref{eq:book} is
+$O(t/m^2)$ by the same endpoint bound. Summing all endpoint errors
+costs $O(t^2/m^2)$, since each free word has just one first maximum.
+In particular there is no further factor $L$ in this error.
+
+
+\subsection{Summing over height before taking limits}
+For $\sigma=-,+$ respectively define
+\[
+ a_-=m-4b-\delta,\qquad a_+=m-4b+\delta+8.
+\]
+By \eqref{eq:shift} the test $4(k-b)+2M\le a_-$ suffices for lower
+acceptance and the test $4(k-b)+2M\le a_+$ is necessary for upper
+acceptance. For a real parameter $a$ the numbers of gains and losses
+in these tests are
+\begin{align}
+ N_+(a,M)&=\#\{0\le i<D:4(i+1)\le a-2M\},\notag\\
+ N_-(a,M)&=\#\{0\le i<D:4i<2M-a\}.
+ \label{eq:counts}
+\end{align}
+The heights in these lines are $b+1+i$ and $b-i$. Equality at a height
+is accepted, which explains the different inequalities.
+
+The eigenvector equation makes
+\begin{equation}\label{eq:law}
+ \Law_h^a(w)=\frac{4^{-a}E_h(w)}{\lambda_h^a v_h(h)}
+\end{equation}
+a probability law on outward words of length $a$. Its prefix of length
+$k\le a$ has law $\Law_h^k$, by summing over the unused steps.
+Write $\E_{h,l,n}$ for expectation under
+$\Law_h^l\otimes\Law_h^n$. For each $0\le l<L$ put $n=L-1-l$ and
+\[
+ w_h(l,n)=\tfrac14\lambda_h^{l+n}v_h(h)^2,\qquad
+ T_\pm(h,a)=\sum_{l=0}^{L-1}w_h(l,n)\E_{h,l,n}N_\pm(a,M).
+\]
+The argument $a$ of $T_\pm$ is a threshold shift, whereas the superscript
+in \eqref{eq:law} denotes path length. Define
+\begin{align*}
+ P_-&=T_+(H_{\rm s},a_-)-T_-(H_{\rm b},a_-),\\
+ P_+&=T_+(H_{\rm b},a_+)-T_-(H_{\rm s},a_+).
+\end{align*}
+The two auxiliary heights exchange roles on passing from gains to losses.
+
+\begin{proposition}\label{prop:compare}
+With $e_m=O(t^2/m^2+m^2\eps)=o(m^{-1/2})$ one has
+\begin{equation}\label{eq:impact}
+ P_--e_m\le\ip{v}{(K_--A)v},
+ \qquad \ip{v}{(K_+-A)v}\le P_++e_m .
+\end{equation}
+\end{proposition}
+\begin{proof}
+For $k>b$ in \eqref{eq:book} only the acceptance term remains.
+For $k\le b$, replacing $A_{c_\sigma}$ by $A_b$ costs $O(t/m^2)$
+per height by Lemma~\ref{lem:weights}. The remaining difference is
+$-A_b$ times the rejection indicator. Apply the same lemma to both
+terms, using the smaller density for a lower bound on a gain and the
+larger density for a lower bound on a negative loss. Reverse the choices
+for the upper bound. Use the two implications preceding \eqref{eq:counts}.
+After summing over heights we obtain the corresponding counts multiplied
+by $D_h$. All the errors, including $\tau=0$, have the asserted order.
+
+For a fixed $\tau=l+1$, reversing one word and changing signs on the
+other are bijections. The deleted upward step has weight $1/4$.
+The factor $D_h$ already vanishes if either outward path dips below
+distance zero. Thus we may sum over unrestricted pairs, and
+\eqref{eq:law} gives the factor $w_h(l,n)$ exactly. This proves both
+inequalities.
+\end{proof}
+
+For $h=H_{\rm s},H_{\rm b}$ the spectral formula gives
+\begin{equation}\label{eq:weight}
+ \frac{m^3w_h(l,n)}{\Lambda}\longrightarrow32\pi^2
+ \quad\text{uniformly in }l+n=L-1 .
+\end{equation}
+Indeed, $v_h(h)=2\sin(2\theta_h)/\sqrt{2h+3}$, so
+$m^{3/2}v_h(h)\to8\sqrt2\,\pi$ and
+$\lambda_h^{L-1}/\Lambda\to1$.
+
+\section{The local law at the peak}\label{sec:law}
+Let $\Q$ be the law on nonnegative distances started at zero in which
+each marked step from $d$ to $e\ge0$ has probability $(e+1)/(4(d+1))$.
+There are two horizontal marks. The probabilities sum to one also
+at zero. The probability of a nonnegative marked word of length $a$
+is $4^{-a}(d_a+1)$.
+
+\begin{lemma}\label{lem:pitman}
+Let $(S,Z')$ be a free walk with steps uniform on the four signed
+coordinate vectors, and $A_i=\max_{0\le j\le i}S_j$. Then
+$(2A-S,Z')$ has law $\Q$.
+\end{lemma}
+\begin{proof}
+For every marked nonnegative image path ending at $d$ there is exactly
+one preimage for each terminal maximum $0,\ldots,d$. This holds at
+time zero. A horizontal step retains the maximum and its mark. On a
+rise from $d$ to $d+1$ a free downward step retains each old maximum,
+while a free step up from a record produces the additional maximum
+$d+1$. A fall from $d$ to $d-1$ must be a free upward step without a
+new record, leaving precisely the maxima $0,\ldots,d-1$. Counting the
+preimages proves the claim.
+\end{proof}
+
+This marked version of the discrete Pitman transform has a useful
+consequence for the finite strip. On nonnegative words the density of
+$\Law_h^a$ relative to $\Q$ is
+\begin{equation}\label{eq:dom}
+ \one_{\{\text{auxiliary strip admissible}\}}\,\lambda_h^{-a}
+ \frac{\sin(2(d_a+1)\theta_h)}{(d_a+1)\sin(2\theta_h)}.
+\end{equation}
+It is zero off the admissible set and at most $\lambda_h^{-a}$ everywhere.
+This is uniformly bounded for $a\le L$. If $a=o(m^2)$ the bound tends
+to one. Since both laws have mass one, their $L^1$ distance is at most
+$2(\lambda_h^{-a}-1)$ and tends to zero.
+
+Write $q_m=\sqrt{2/r}$, so $q_m\sqrt m\to2$. For fixed integer $A\ge1$
+restrict $U_r$ in \eqref{eq:M} to $|s|\le Ar$ and denote its maximum by
+$M_A$. This requires only $(A+1)r$ steps on each side. Put
+\[
+ W_A=\tfrac12\sup_{|t|\le A}\bigl(Y_+(t)+Y_-(t)\bigr).
+\]
+For both auxiliary heights and every pair of lengths containing the
+required prefixes,
+\begin{equation}\label{eq:compact}
+ q_m M_A\sd W_A,\qquad \sup_m \E_{h,l,n}|q_m M_A|^2<\infty
+\end{equation}
+for sufficiently large $m$. To see the convergence, first use $\Q$ on
+each side. The walks $S+Z'$ and $S-Z'$ are independent simple symmetric
+walks. With time unit $r$ and spatial multiplier $q_m$, Donsker's theorem
+\cite{donsker} gives independent standard Brownian coordinates for
+$(S,Z')$. The running maximum is continuous in the uniform norm.
+Lemma~\ref{lem:pitman} therefore gives the limit $(R,B)$ for $(d,z)$,
+with the two halves independent. The transform agrees with the classical
+Brownian construction in \cite{pitman}. Substituting $C_1=d+z$ and
+$C_2=d-z$ in \eqref{eq:M} gives the field in \eqref{eq:W}. Linear
+interpolation and the shifts by one time unit preserve the common mesh,
+so taking the maximum on that mesh gives the same limit. The prefix
+identity and \eqref{eq:dom} transfer the conclusion to the strip laws.
+The second moment follows from $d_i\le3\max_{j\le i}|S_j|$ and the
+$L^2$ maximal inequality for the two free coordinates, followed by
+\eqref{eq:dom}.
+
+\section{Control outside a fixed window}\label{sec:tails}
+It is essential to control the error in the mean when the observation
+interval grows. We give the estimate in the form used for the height
+counts. All constants below are independent of the two lengths, and a
+supremum of nonnegative penalties over an empty set is taken to be zero.
+
+\begin{lemma}\label{lem:tails}
+Let $A=2^{6j}$, $j\ge0$. Whenever $[-Ar,Ar]\subseteq\I-\tau$ and
+both outward paths have length at least $(A+1)r$, for $K>0$ one has
+\begin{equation}\label{eq:tail}
+ 0\le \E_{h,l,n}\bigl[q_m(M-M_A)\bigr]
+ \le C\left(\frac{(K+2)^2+1}{2^j}+\frac1K\right).
+\end{equation}
+The same estimate holds for any larger observation interval containing
+the central window on which the shifted coordinates are defined.
+\end{lemma}
+\begin{proof}
+On either side at distance $k\ge r$ from the origin the score satisfies
+\[
+ U_r(\pm k)\le-d_k+
+ \tfrac12\bigl(z_{k+r}-z_k+z_{k-r}-z_k\bigr).
+\]
+Here we use the outward coordinates of that side. Work first under
+$\Q$ with Lemma~\ref{lem:pitman}. For $p=2^{j+a}$, $a\ge0$, consider $p^6r\le k<64p^6r$. If this shell occurs then
+$d_k\ge A_{p^6r}$, since $2A_k-S_k\ge A_k$.
+For $i=\lfloor(k-r)/r\rfloor$, the mark term is bounded by the oscillation
+$B_i$ of $Z'$ on $[ir,ir+3r]$, truncated at the end of the path.
+The eighth moment satisfies $\E B_i^8\le Cr^4$, by the maximal
+inequality and expansion of the eighth moment of a sum of independent
+centered bounded variables. In the expansion only tuples with at most
+four distinct indices can contribute. Consequently, on this shell
+\begin{equation}\label{eq:shell}
+ \sup_k (U_r(\pm k)+K\sqrt r)_+
+ \le ((K+p)\sqrt r-A_{p^6r})_+
+        +\sum_{i<64p^6}\frac{B_i^8}{(p\sqrt r)^7},
+\end{equation}
+using $x\le p\sqrt r+x^8/(p\sqrt r)^7$ for $x\ge0$.
+
+For the lazy walk $S$ the endpoint probabilities are
+$p_N(z)=4^{-N}\binom{2N}{N+z}$. Reflection at the first visit to $-1$
+gives, for integer $d\ge0$,
+\begin{equation}\label{eq:survive}
+ s_N(d)=\Prob\{\min_{0\le i\le N}(d+S_i)\ge0\}
+       =\sum_{z=-d}^{d+1}p_N(z)\le C(d+1)/\sqrt{N+1}.
+\end{equation}
+By symmetry $\Prob\{A_N\le y\}\le C(y+1)/\sqrt{N+1}$ for $y\ge0$.
+The first term on the right of \eqref{eq:shell} thus has expectation at
+most $C(K+p+1)^2\sqrt r/p^3$. The second has expectation at most
+$C\sqrt r/p$. Summing over $a$ gives
+$C((K+2)^2+1)\sqrt r/2^j$ on each side. Since the left side of
+\eqref{eq:shell} depends only on the transformed path, the bound
+transfers by \eqref{eq:dom}.
+
+Finally $M_A\ge U_r(0)=-(C_2(-r)+C_2(r))/2$. Each summand has second
+moment $O(r)$ by the same maximal estimate as in \eqref{eq:compact}.
+Thus $\E(-K\sqrt r-M_A)_+\le C\sqrt r/K$. The increase of the maximum
+is at most this last penalty plus the two exterior penalties. Multiplying
+by $q_m$ proves \eqref{eq:tail}.
+\end{proof}
+
+The variables $W_A$ increase to $W$. Their negative parts are bounded
+by the integrable negative part of the value at zero. Their means are
+bounded above, by applying Lemma~\ref{lem:tails} with $j=0$, $K=1$
+to a larger fixed window, and then using \eqref{eq:compact}. Hence
+$W$ is finite almost surely and $W_A\to W$ in $L^1$.
+
+For $f(x)=(-x)_+$ or $x_+$ and any sequence $c_m\to+\infty$, it follows
+that for every $\eta>0$ there exists $C_\eta$ such that, for all large $m$,
+\begin{equation}\label{eq:parts}
+ \left|\E_{h,l,n}\min(c_m,f(q_mM))-\E f(W)\right|<\eta
+ \qquad(l,n\ge C_\eta m,\quad l+1+n=L).
+\end{equation}
+Indeed, choose $K$ and then $j$ in \eqref{eq:tail}, and take
+$C_\eta\ge 2^{6j}+4$. Both the positive part maps and the cap are
+$1$-Lipschitz. On the fixed window the second moment bound in
+\eqref{eq:compact} makes the error of removing a cap at $c$ at most
+$O_A(1/c)$. This proves \eqref{eq:parts} without a continuity assumption
+on the distribution function of $W$.
+
+
+\section{Recovering the growth rate}\label{sec:finish}
+The two conventions in \eqref{eq:counts} give the elementary rounding
+bounds, with $f_+(x)=(-x)_+$ and $f_-(x)=x_+$,
+\begin{equation}\label{eq:round}
+ \left|2q_m N_\pm(a,M)-
+       \min\{2q_mD,f_\pm(q_m M)\}\right|
+ \le \frac{q_m}{2}(4+|a|).
+\end{equation}
+In fact, for each count, four times the number of accepted indices
+differs by at most four from the relevant threshold $a-2M$ or $2M-a$
+clamped to $[0,4D]$. Clamping is $1$-Lipschitz. Both $a_\pm$ are $o(\sqrt
+m)$, while $2q_mD\to\infty$. Equations \eqref{eq:parts} and \eqref{eq:round}
+therefore control the means of the two counts even when the peak time
+varies with $m$.
+
+For either choice of $h$ and $a\in\{a_-,a_+\}$ write the normalized sum
+as an average over possible peak times
+\begin{equation}\label{eq:avg}
+ \frac{4\sqrt m}{\Lambda} T_\pm(h,a)
+  =\frac1{m^2}\sum_{l=0}^{L-1}
+     \frac{m^3 w_h(l,n)}{\Lambda}\,
+     \frac{2}{q_m\sqrt m}\,
+     \E_{h,l,n}\bigl[2q_m N_\pm(a,M)\bigr].
+\end{equation}
+The first two factors converge uniformly to $32\pi^2$ and $1$ by
+\eqref{eq:weight}. The third can be made uniformly close to $\E f_\pm(W)$
+away from $l<C_\eta m$ and $n<C_\eta m$. There are at most $2C_\eta m$
+exceptional summands. Since $N_\pm\le D$, their total contribution to
+the average is $O_\eta(q_mD/m)=o(1)$. Taking $\eta\downarrow0$ gives
+\begin{equation}\label{eq:prediction}
+ \frac{4\sqrt m}{\Lambda}P_\sigma
+   \longrightarrow32\pi^2\bigl(\E(-W)_+-\E W_+\bigr)=32\pi^2\beta
+   \qquad(\sigma=-,+).
+\end{equation}
+
+Combining \eqref{eq:pf}, \eqref{eq:linear}, \eqref{eq:impact} and
+\eqref{eq:prediction}, and using $\Lambda\to e^{-4\pi^2}>0$, gives
+\[
+ (\rho_m/4)^L=\Lambda\left(1+\frac{8\pi^2\beta}{\sqrt m}
+                                   +o(m^{-1/2})\right).
+\]
+Taking logarithms, dividing by $L=m^2$ and using
+$\log\lambda_b=-4\pi^2/m^2+O(m^{-3})$ gives
+\[
+ \log(\rho_m/4)=-4\pi^2/m^2+8\pi^2\beta/m^{5/2}+o(m^{-5/2}).
+\]
+Exponentiation gives \eqref{eq:main}. It remains to show that its second
+coefficient is strictly positive.
+
+\section{Strict positivity}\label{sec:sign}
+Let $U_\pm=\sup_{s\in\R}Y_\pm(s)$. We first show that the two individual
+suprema have nonpositive means. The essential point is that a shift of
+one of two independent sign sequences preserves the distribution of
+the increments of their sum.
+
+\begin{lemma}\label{lem:sign}
+Both $U_+$ and $U_-$ are integrable and $\E U_+=\E U_-\le0$.
+\end{lemma}
+\begin{proof}
+Fix integers $1\le r\le a$. On a free word of length $N>2a$ take
+independent simple walks $V,O$ and $S=(V+O)/2$. Set
+\[
+ G_{N,r}=\max_{0\le i\le N-r}\{V_i+O_{i+r}\}
+          -2\max_{0\le i\le N}S_i.
+\]
+After subtracting $O_r$, the first process has the law of $2S$ up to
+time $N-r$. Since $\E O_r=0$, $\E G_{N,r}\le0$.
+Also $G_{N,r}\ge-r$ by choosing $i=\min(\tau,N-r)$ at the first maximum
+$\tau$ of $S$ and using the unit step bound in each coordinate.
+
+When $\tau=l+1$ and $l,n=N-l-1\ge a$, perform the same cut as in
+Section~\ref{sec:peak}. For the two prefixes of length $a$ set
+\[
+ Z_{a,r}=\max_{-a\le s\le a-r}\{-C_1(s)-C_2(s+r)\}.
+\]
+The deleted step changes each coordinate by at most two, giving
+$Z_{a,r}\le G_{N,r}+4$. The joint subprobability law of the prefixes
+on this event converges, as $N\to\infty$ with $a,r$ fixed, to two
+independent copies of $\Q$ restricted to length $a$. Indeed, for prescribed
+nonnegative prefixes ending at distances $d,e$ their mass equals
+\begin{equation}\label{eq:convolution}
+ \frac{4^{-2a}}4\sum_{j=0}^{N-1-2a}s_j(d)s_{N-1-2a-j}(e).
+\end{equation}
+By \eqref{eq:survive} and the central binomial asymptotic,
+$s_j(d)\sim 2(d+1)/\sqrt{\pi j}$ for fixed $d$. Splitting off endpoint
+intervals of relative length $\gamma$ costs $O_{d,e}(\sqrt\gamma)$
+by the bound in \eqref{eq:survive}. In the interior the Riemann sum
+uses $\int_0^1(x(1-x))^{-1/2}\,dx=\pi$, so the sum in
+\eqref{eq:convolution} tends to $4(d+1)(e+1)$. This proves the claimed
+law, including convergence of its mass to one. On the omitted event
+$G_{N,r}+r\ge0$. Taking expectations on the included event and letting
+$N\to\infty$ therefore yields
+$\E_{\Q\otimes\Q} Z_{a,r}\le4$.
+
+For a fixed integer $A\ge1$ take $a=(A+1)r$. Multiply by $\sqrt{2/r}$
+and let $r\to\infty$. The compact convergence and second moment argument
+of Section~\ref{sec:law} gives
+$\E\sup_{-A-1\le s\le A}Y_+(s)\le0$. These suprema increase and are
+bounded below by the integrable $Y_+(0)$. Monotone convergence after
+subtracting this lower bound proves the assertion for $U_+$. Time
+reversal gives the assertion for $U_-$.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
+Pointwise $2W\le U_++U_-$. To obtain strictness, isolate one Gaussian
+coordinate. Put
+\[
+ \xi=B(1)-\tfrac12B(2),\quad f(s)=(1-|s-1|)_+,\quad B_0=B-\xi f .
+\]
+Since $\operatorname{Var}\xi=1/2$ and
+$\operatorname{Cov}(B(s),\xi)=f(s)/2$, the Gaussian variable $\xi$ is
+independent of $(B_0,R)$. Independence holds for the full paths by
+continuity and restriction to rational times. Write $Y_\pm^0$ for the
+fields with $B_0$ in place of $B$. Their suprema are finite almost
+surely by Lemma~\ref{lem:sign} and boundedness of $\xi f$.
+For $\xi>0$, evaluating at $0$ and $2$ respectively gives
+\[
+ U_++U_-\ge Y_+^0(0)+Y_-^0(2)+2\xi .
+\]
+On the other hand $f(s+1)+f(s-1)-2f(s)\le1$, as the positive supports
+of the two shifted tents are disjoint. Hence
+\[
+ 2W\le\sup_s\{Y_+^0(s)+Y_-^0(s)\}+\xi .
+\]
+Conditionally on $(B_0,R)$ the difference of the two constant terms is
+finite. With positive conditional probability, $\xi$ is positive and
+larger than that difference. Therefore $2W<U_++U_-$ with positive probability. Taking
+expectations proves $2\E W<\E U_++\E U_-\le0$.
+\end{proof}
+
+\section{Formal verification}\label{sec:lean}
+The complete Lean development defines the counting function as the
+cardinality of a subtype of permutations of $\operatorname{Fin} n$.
+Its main statement requires a growth rate for every integer $m\ge1$,
+two independent two-sided Brownian motions on a probability space,
+integrability of \eqref{eq:W}, the identity $\beta=-\E W$, strict
+positivity and the scaled limit in Theorem~\ref{thm:main}.
+
+The final declaration is
+\begin{center}
+\texttt{SecondTerm.second\_order : SecondTerm.MainClaim}.
+\end{center}
+It takes no hypotheses. The full check used Lean 4.34.1 with mathlib.
+The axiom audit reports only propositional extensionality, classical
+choice and quotient soundness. A separate kernel replay checked the
+local modules against the installed libraries. The formal statement is
+the result of Theorem~\ref{thm:main}. Some intermediate arguments in the
+text use shorter analytic proofs, for instance the Riemann sum in
+\eqref{eq:convolution}.
+
+\subsection*{Code availability}
+The \href{\repo}{companion repository} contains selected Lean source
+files and separate verification records for the selected modules and
+the full development. The public subset includes the finite counting
+problem, the strip spectrum, peak weights and the strictness argument
+under its stated hypotheses. Replaying the final theorem requires
+the full development.
+
+\subsection*{Acknowledgments and disclosure}
+The formalization uses mathlib and draws on the ATLAS,
+BrownianMotion and KolmogorovExtension4 projects.
+OpenAI Codex assisted with the mathematical argument, Lean proofs,
+verification and preparation of the manuscript.
+
+\begin{thebibliography}{Sch26}
+\raggedright
+\bibitem[He26]{he}
+Z. He, \emph{Spectral crossover for bounded jumps in Catalan permutations},
+Zenodo (2026), \href{https://doi.org/10.5281/zenodo.24668622}{doi:10.5281/zenodo.24668622}.
+
+\bibitem[Kho]{donsker}
+D. Khoshnevisan, \emph{Lecture notes on Donsker's theorem},
+\href{https://www.math.utah.edu/~davar/ps-pdf-files/donsker.pdf}{Theorem 1.4}.
+
+\bibitem[Nad26]{nadler}
+N. Nadler, \emph{123-avoiding permutations with an adjacency constraint},
+preprint (2026), \href{https://arxiv.org/abs/2610.02526}{arXiv:2610.02526}.
+
+\bibitem[Pit75]{pitman}
+J. W. Pitman, One-dimensional Brownian motion and the three-dimensional
+Bessel process, \emph{Advances in Applied Probability} \textbf{7}
+(1975), 511--526.
+\href{https://doi.org/10.2307/1426125}{doi:10.2307/1426125}.
+
+\bibitem[Rei02]{reifegerste}
+A. Reifegerste, \emph{The excedances and descents of bi-increasing
+permutations} (2002),
+\href{https://arxiv.org/abs/math/0212247}{arXiv:math/0212247}.
+
+\bibitem[Sch26]{schubr}
+S. Schubr, \emph{The growth rate of 123-avoiding permutations with bounded
+adjacent differences}, Zenodo (2026).
+\href{https://doi.org/10.5281/zenodo.25259287}{Version 1}, Section 9.
+\href{https://doi.org/10.5281/zenodo.25314017}{Version 3}, Theorem 1.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,131 @@
+Lean source verification in a clean directory. Started 2026-12-19T14:38:35.6230603Z
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+Cached module search path: mathlib, plausible, LeanSearchClient, importGraph, proofwidgets, aesop, Qq, batteries
+[92E9A3533FEC828C5EE0908B04FE08BE608158FDB3463A837DCD5485EE223875] lean -t 0 -DwarningAsError=true -o SecondTerm/Encoding.olean SecondTerm/Encoding.lean
+'SecondTerm.Encoding.displacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.Encoding.closes' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK SecondTerm/Encoding.lean
+[04C5F5912D31C4192A23FBE5460893780B53BCB8CA73A69F3EE79811548A2FE0] lean -t 0 -DwarningAsError=true -o SecondTerm/Bijection.olean SecondTerm/Bijection.lean
+'SecondTerm.Encoding.valid_encode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.Encoding.decode_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK SecondTerm/Bijection.lean
+[0DFBCC4A2FF4317FA510FC92FEB1F47D2A43F2067DBE19BC8BA30AF9CA6C9207] lean -t 0 -DwarningAsError=true -o SecondTerm/Pitman.olean SecondTerm/Pitman.lean
+'SecondTerm.Pitman.code_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.Pitman.unique_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK SecondTerm/Pitman.lean
+[617AA18F2C5F47585C6112FA576C09379E838EA6ABEDEBD3BC4B7E78C6631BBE] lean -t 0 -DwarningAsError=true -o SecondTerm/Local.olean SecondTerm/Local.lean
+'SecondTerm.Local.replacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.Local.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.Local.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.Local.seam' depends on axioms: [propext, Quot.sound]
+OK SecondTerm/Local.lean
+[67BAA85FE139C49104F1E379AA6376158C7DD4CB4054FB86E4AA2D6172D10928] lean -t 0 -DwarningAsError=true -o SecondTerm/Bounds.olean SecondTerm/Bounds.lean
+'SecondTerm.Growth.band_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.Growth.expansion_of_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.Growth.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.Counting.count_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.Transfer.from_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.Transfer.from_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.Transfer.positive_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.RateProof.anti_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.RateProof.parts_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.RateProof.submul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.RateProof.rate_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.Strip.eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.Strip.first_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.Strip.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.Strip.spectral_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.Height.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.Height.count_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.Height.rate_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.Height.rate_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+SecondTerm.Height.rate_bound :
+  ∃ ρ,
+    Growth.Rate ρ ∧
+      (∀ (m : ℕ), 0 < m → ρ m ≤ factor m ∧ factor m < 4) ∧
+        ∀ c < 4 * Real.pi ^ 2, ∀ᶠ (m : ℕ) in atTop, c < ↑m ^ 2 * (4 - ρ m)
+OK SecondTerm/Bounds.lean
+[F81B903F46574A3895B623D48E211932B034E5443822BC1AF361EC725107083A] lean -t 0 -DwarningAsError=true -o SecondTerm.olean SecondTerm.lean
+'SecondTerm.Weights.base_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.Weights.edge_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.Weights.peak_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.Tilt.fiber_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.Tilt.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.Tilt.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.Tilt.density_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.Sign.kick_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.Sign.beta_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK SecondTerm.lean
+[13321777771C39CD262218FC79E8BC9BB5878E7F9C84376E1F6152060997989B] lean -t 0 -DwarningAsError=true Audit.lean
+def SecondTerm.Growth.count : ℕ → ℕ → ℕ :=
+fun n m => Nat.card { σ // SecondTerm.Growth.No123 σ ∧ SecondTerm.Growth.Jump σ m }
+def SecondTerm.Growth.Rate : (ℕ → ℝ) → Prop :=
+fun ρ => ∀ (m : ℕ), 0 < m → Filter.Tendsto (fun n => ↑(SecondTerm.Growth.count n m) ^ (↑n)⁻¹) Filter.atTop (nhds (ρ m))
+def SecondTerm.Growth.Expansion : (ℕ → ℝ) → ℝ → Prop :=
+fun ρ β =>
+  Filter.Tendsto (fun m => ↑m ^ 2 * √↑m * (ρ m - 4 + 16 * Real.pi ^ 2 / ↑m ^ 2)) Filter.atTop
+    (nhds (32 * Real.pi ^ 2 * β))
+def SecondTerm.ModelValue : ℝ → Prop :=
+fun β =>
+  ∃ Ω x μ b g,
+    MeasureTheory.IsProbabilityMeasure μ ∧
+      SecondTerm.TwoSided μ b ∧
+        SecondTerm.TwoSided μ g ∧
+          ProbabilityTheory.IndepFun b g μ ∧
+            MeasureTheory.Integrable (SecondTerm.Functional b g) μ ∧ β = -∫ (ω : Ω), SecondTerm.Functional b g ω ∂μ
+def SecondTerm.MainClaim : Prop :=
+∃ ρ, SecondTerm.Growth.Rate ρ ∧ ∃ β, SecondTerm.ModelValue β ∧ 0 < β ∧ SecondTerm.Growth.Expansion ρ β
+SecondTerm.Encoding.displacement (s : SecondTerm.Encoding.Perm) (av : SecondTerm.Encoding.Avoids s) (i : ℕ) :
+  SecondTerm.Encoding.dist s i =
+    2 * SecondTerm.Encoding.H s (i + 1) + SecondTerm.Encoding.O s (s.f i + 1) - SecondTerm.Encoding.O s (i + 1)
+SecondTerm.RateProof.rate_exists : ∃ ρ, SecondTerm.Growth.Rate ρ
+SecondTerm.Strip.spectral_formula (h n : ℕ) (i j : Fin (h + 1)) :
+  (SecondTerm.Strip.band h ^ n) i j =
+    ∑ a, SecondTerm.Strip.lam h (↑a + 1) ^ n * SecondTerm.Strip.vec h (↑a + 1) i * SecondTerm.Strip.vec h (↑a + 1) j
+SecondTerm.Weights.peak_limit {h k l r : ℕ → ℕ} (s : SecondTerm.Weights.scale h) (t : SecondTerm.Weights.scale k)
+  (split : ∀ᶠ (m : ℕ) in Filter.atTop, l m + r m + 1 = m ^ 2) :
+  Filter.Tendsto (fun m => ↑m ^ 3 * SecondTerm.Weights.peak (h m) (k m) (l m) (r m) / SecondTerm.Weights.baseVal m)
+    Filter.atTop (nhds (32 * Real.pi ^ 2))
+SecondTerm.Tilt.density_limit {h d n : ℕ → ℕ} (s : SecondTerm.Weights.scale h)
+  (ht : Filter.Tendsto (fun m => ↑(n m) / ↑m ^ 2) Filter.atTop (nhds 0))
+  (hd : Filter.Tendsto (fun m => ↑(d m) / ↑m) Filter.atTop (nhds 0)) :
+  Filter.Tendsto (fun m => SecondTerm.Tilt.density (h m) (n m) (d m)) Filter.atTop (nhds 1)
+SecondTerm.Sign.beta_positive.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure μ] (r b b₀ : Ω → SecondTerm.Sign.Path) (x : Ω → ℝ)
+  (rep : ∀ᵐ (ω : Ω) ∂μ, b ω = SecondTerm.Sign.kick (b₀ ω) (x ω))
+  (ind : ProbabilityTheory.IndepFun (fun ω => SecondTerm.Sign.cost (r ω) (b₀ ω)) x μ)
+  (tail : ∀ (n : ℕ), 0 < μ {ω | ↑n < x ω})
+  (hb :
+    ∀ᵐ (ω : Ω) ∂μ,
+      SecondTerm.Sign.bounded fun t => SecondTerm.Sign.plus (r ω) (b₀ ω) t + SecondTerm.Sign.minus (r ω) (b₀ ω) t)
+  (hp : ∀ᵐ (ω : Ω) ∂μ, SecondTerm.Sign.bounded (SecondTerm.Sign.plus (r ω) (b ω)))
+  (hm : ∀ᵐ (ω : Ω) ∂μ, SecondTerm.Sign.bounded (SecondTerm.Sign.minus (r ω) (b ω)))
+  (ip : MeasureTheory.Integrable (fun ω => SecondTerm.Sign.top (SecondTerm.Sign.plus (r ω) (b ω))) μ)
+  (im : MeasureTheory.Integrable (fun ω => SecondTerm.Sign.top (SecondTerm.Sign.minus (r ω) (b ω))) μ)
+  (iw : MeasureTheory.Integrable (fun ω => SecondTerm.Sign.W (r ω) (b ω)) μ)
+  (ep : ∫ (ω : Ω), SecondTerm.Sign.top (SecondTerm.Sign.plus (r ω) (b ω)) ∂μ ≤ 0)
+  (em : ∫ (ω : Ω), SecondTerm.Sign.top (SecondTerm.Sign.minus (r ω) (b ω)) ∂μ ≤ 0) : 0 < SecondTerm.Sign.beta μ r b
+'SecondTerm.Weights.peak_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.Sign.beta_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking declarations in SecondTerm.Pitman
+Checking declarations in SecondTerm.Encoding
+Checking declarations in SecondTerm.Bijection
+Checking declarations in SecondTerm.Local
+Checking declarations in SecondTerm.Bounds
+Checking declarations in SecondTerm
+Local modules: 6. Theorem declarations, including generated ones: 574.
+Local axiom declarations: 0. Axioms used transitively by theorems: [propext, Classical.choice, Quot.sound].
+Local declarations with exact type SecondTerm.MainClaim: [].
+Verified the selected modules. This excerpt includes the statement of MainClaim only.
+OK Audit.lean
+leanchecker --verbose SecondTerm
+replaying SecondTerm
+replaying SecondTerm.Pitman
+replaying SecondTerm.Local
+replaying SecondTerm.Encoding
+replaying SecondTerm.Bounds
+replaying SecondTerm.Bijection
+OK kernel replay for local modules.
+Selected modules only. See verification/Full-check.txt for the separate complete run.
+Finished 2026-12-19T14:40:26.9858729Z

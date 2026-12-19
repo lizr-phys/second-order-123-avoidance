@@ -1,0 +1,596 @@
+Lean source verification in a clean directory. Started 2026-12-19T14:26:32.2597538Z
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+Cached module search path: mathlib, plausible, LeanSearchClient, importGraph, proofwidgets, aesop, Qq, batteries
+[92E9A3533FEC828C5EE0908B04FE08BE608158FDB3463A837DCD5485EE223875] lean -t 0 -DwarningAsError=true -o SecondTerm/Encoding.olean SecondTerm/Encoding.lean
+'SecondTerm.Encoding.displacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.Encoding.closes' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK SecondTerm/Encoding.lean
+[04C5F5912D31C4192A23FBE5460893780B53BCB8CA73A69F3EE79811548A2FE0] lean -t 0 -DwarningAsError=true -o SecondTerm/Bijection.olean SecondTerm/Bijection.lean
+'SecondTerm.Encoding.valid_encode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.Encoding.decode_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK SecondTerm/Bijection.lean
+[0DFBCC4A2FF4317FA510FC92FEB1F47D2A43F2067DBE19BC8BA30AF9CA6C9207] lean -t 0 -DwarningAsError=true -o SecondTerm/Pitman.olean SecondTerm/Pitman.lean
+'SecondTerm.Pitman.code_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.Pitman.unique_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK SecondTerm/Pitman.lean
+[617AA18F2C5F47585C6112FA576C09379E838EA6ABEDEBD3BC4B7E78C6631BBE] lean -t 0 -DwarningAsError=true -o SecondTerm/Local.olean SecondTerm/Local.lean
+'SecondTerm.Local.replacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.Local.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.Local.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.Local.seam' depends on axioms: [propext, Quot.sound]
+OK SecondTerm/Local.lean
+[67BAA85FE139C49104F1E379AA6376158C7DD4CB4054FB86E4AA2D6172D10928] lean -t 0 -DwarningAsError=true -o SecondTerm/Bounds.olean SecondTerm/Bounds.lean
+'SecondTerm.Growth.band_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.Growth.expansion_of_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.Growth.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.Counting.count_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.Transfer.from_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.Transfer.from_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.Transfer.positive_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.RateProof.anti_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.RateProof.parts_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.RateProof.submul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.RateProof.rate_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.Strip.eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.Strip.first_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.Strip.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.Strip.spectral_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.Height.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.Height.count_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.Height.rate_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.Height.rate_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+SecondTerm.Height.rate_bound :
+  ∃ ρ,
+    Growth.Rate ρ ∧
+      (∀ (m : ℕ), 0 < m → ρ m ≤ factor m ∧ factor m < 4) ∧
+        ∀ c < 4 * Real.pi ^ 2, ∀ᶠ (m : ℕ) in atTop, c < ↑m ^ 2 * (4 - ρ m)
+OK SecondTerm/Bounds.lean
+[EC6858FEE2A312C9A8B845D2341BC8D5F5ED0A4F76258869EAAE7AB0E8B36A60] lean -t 0 -DwarningAsError=true -o SecondTerm.olean SecondTerm.lean
+'SecondTerm.Weights.base_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.Weights.edge_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.Weights.peak_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.Tilt.fiber_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.Tilt.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.Tilt.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.Tilt.density_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.Sign.kick_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.Sign.beta_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.Free.mean_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.Free.mean_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.Free.limit_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.Gaussian.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.Gaussian.full_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.Gaussian.indep_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.Gaussian.cost_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.Gaussian.cost_meas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.Gaussian.indep_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.Tails.signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.Tails.integral_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.Tails.integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.Grid.Window.worst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.Grid.Window.net_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.Perturbation.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.Perturbation.spectral_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.strict_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.expansion_from_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTerm.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+def SecondTerm.MainClaim : Prop :=
+∃ ρ, Rate ρ ∧ ∃ β, ModelValue β ∧ 0 < β ∧ Expansion ρ β
+SecondTerm.reduction {Ω : Type} [MeasurableSpace Ω] {μ : Measure Ω} {b g : Ω → Sign.Path} [IsProbabilityMeasure μ]
+  {p q : ℕ → ℝ} (hb : TwoSided μ b) (hg : TwoSided μ g) (bi : b ⟂ᵢ[μ] g) (mb : Measurable b) (mg : Measurable g)
+  (sg : SignInput μ (fun ω => reflect (g ω)) b) (hl : ∀ᶠ (m : ℕ) in atTop, LowerData m (p m))
+  (hu : ∀ᶠ (m : ℕ) in atTop, UpperData m (q m)) (lp : PeakInput μ (Functional b g) p)
+  (up : PeakInput μ (Functional b g) q) : MainClaim
+OK SecondTerm.lean
+[DDE98C3E9AC2DD655D46CD7352FE356DBF347D6005096A568D1DA0D8B9EF54A7] lean -t 0 -DwarningAsError=true -o SecondTerm/Vendor/Donsker.olean SecondTerm/Vendor/Donsker.lean
+OK SecondTerm/Vendor/Donsker.lean
+[E8A64D310D17569D0D70245B9F659CC280FD14650FF7B263F81E22EE0FB2EE8B] lean -t 0 -DwarningAsError=true -o SecondTerm/Vendor/BrownianTools.olean SecondTerm/Vendor/BrownianTools.lean
+OK SecondTerm/Vendor/BrownianTools.lean
+[8CCC970D14C92531E49ADEE18DFB091B8736740C1FFA556BE12188C8053E8480] lean -t 0 -DwarningAsError=true -o SecondTerm/Analysis.olean SecondTerm/Analysis.lean
+OK SecondTerm/Analysis.lean
+[82762C9B3AA1BBEC0E49FA33D5FB53D162DC441163776D239BAE1E2460A88EB6] lean -t 0 -DwarningAsError=true -o SecondTerm/Comparison.olean SecondTerm/Comparison.lean
+OK SecondTerm/Comparison.lean
+[FF8B58B22038F5BDA3A6A2E23B898452DA2BD9B85E0AB4ABDE58A6EC171CABA8] lean -t 0 -DwarningAsError=true -o SecondTerm/Localization.olean SecondTerm/Localization.lean
+OK SecondTerm/Localization.lean
+[7CF928DD340BA79F28C1DBDE62D6BE654DA556CE45A6F1B30088B6E760F483FC] lean -t 0 -DwarningAsError=true -o SecondTerm/Sandwich.olean SecondTerm/Sandwich.lean
+OK SecondTerm/Sandwich.lean
+[CF211DE756CC9CA257893717C366388C4726F660155EFF2A3870AA6A5C5B7687] lean -t 0 -DwarningAsError=true -o SecondTerm/GrowthRate.olean SecondTerm/GrowthRate.lean
+OK SecondTerm/GrowthRate.lean
+[95451F9F833D7050C6170E3A3D462398E6C83A30C4BF8CC9A66BBB6FA03F92DE] lean -t 0 -DwarningAsError=true -o SecondTerm/Excursions.olean SecondTerm/Excursions.lean
+OK SecondTerm/Excursions.lean
+[E743F419A22E5E628BA90264DC7BF8F0E3743ED50194430D586BD7B219D213B2] lean -t 0 -DwarningAsError=true -o SecondTerm/StrictSign.olean SecondTerm/StrictSign.lean
+OK SecondTerm/StrictSign.lean
+[00EB636565777665FA57A506D309F2C34957565D00B3DC6F0B78720B3F908710] lean -t 0 -DwarningAsError=true -o SecondTerm/LocalLimit.olean SecondTerm/LocalLimit.lean
+OK SecondTerm/LocalLimit.lean
+[5476A2088BE063D13D4897F052A274BBF1CEF3968058AF7F74F9D97766AB8076] lean -t 0 -DwarningAsError=true -o SecondTerm/TailBounds.olean SecondTerm/TailBounds.lean
+OK SecondTerm/TailBounds.lean
+[A00ADE45E22E711A12CF5B50A29C40D7A31165C16905101612B2C2252718A5C7] lean -t 0 -DwarningAsError=true -o SecondTerm/PeakScore.olean SecondTerm/PeakScore.lean
+OK SecondTerm/PeakScore.lean
+[0FCFBA089ED3E82815722FA6D03951FF09B54CC66F3F8AC584A3E288DD655274] lean -t 0 -DwarningAsError=true -o SecondTerm/PeakSum.olean SecondTerm/PeakSum.lean
+OK SecondTerm/PeakSum.lean
+[183F3103964EDF5B46BF24005B6FDAA8ED1C0B7B4F603B39B2F9C53E5B849F41] lean -t 0 -DwarningAsError=true -o SecondTerm/PeakPaths.olean SecondTerm/PeakPaths.lean
+OK SecondTerm/PeakPaths.lean
+[455FFBAD4307327981976A9B9F3818DBEBC3A1D0B9947116A7264998986E637D] lean -t 0 -DwarningAsError=true -o SecondTerm/LayerComparison.olean SecondTerm/LayerComparison.lean
+OK SecondTerm/LayerComparison.lean
+[A0F24877055517D02F730449C10B75F92A65A4699A2CE4990BA12187212581EE] lean -t 0 -DwarningAsError=true -o SecondTerm/Main.olean SecondTerm/Main.lean
+'SecondTerm.second_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK SecondTerm/Main.lean
+[D9DFA3151F8D69B686066499C34B2CB974E1D676F0681F1019F59FAB387766E4] lean -t 0 -DwarningAsError=true Audit.lean
+SecondTerm.Height.count_le (n m : ℕ) : ↑(SecondTerm.Growth.count n m) ≤ SecondTerm.Height.factor m ^ n
+SecondTerm.Height.rate_bound :
+  ∃ ρ,
+    SecondTerm.Growth.Rate ρ ∧
+      (∀ (m : ℕ), 0 < m → ρ m ≤ SecondTerm.Height.factor m ∧ SecondTerm.Height.factor m < 4) ∧
+        ∀ c < 4 * Real.pi ^ 2, ∀ᶠ (m : ℕ) in Filter.atTop, c < ↑m ^ 2 * (4 - ρ m)
+def SecondTerm.Growth.Expansion : (ℕ → ℝ) → ℝ → Prop :=
+fun ρ β =>
+  Filter.Tendsto (fun m => ↑m ^ 2 * √↑m * (ρ m - 4 + 16 * Real.pi ^ 2 / ↑m ^ 2)) Filter.atTop
+    (nhds (32 * Real.pi ^ 2 * β))
+def SecondTerm.ModelValue : ℝ → Prop :=
+fun β =>
+  ∃ Ω x μ b g,
+    MeasureTheory.IsProbabilityMeasure μ ∧
+      SecondTerm.TwoSided μ b ∧
+        SecondTerm.TwoSided μ g ∧
+          ProbabilityTheory.IndepFun b g μ ∧
+            MeasureTheory.Integrable (SecondTerm.Functional b g) μ ∧ β = -∫ (ω : Ω), SecondTerm.Functional b g ω ∂μ
+def SecondTerm.MainClaim : Prop :=
+∃ ρ, SecondTerm.Growth.Rate ρ ∧ ∃ β, SecondTerm.ModelValue β ∧ 0 < β ∧ SecondTerm.Growth.Expansion ρ β
+def SecondTerm.LowerData : ℕ → ℝ → Prop :=
+fun m p =>
+  ∃ n K o v d,
+    (∀ (i j : Fin n), 0 ≤ K i j) ∧
+      0 < v o ∧
+        0 < p ∧
+          K.mulVec v = p • v ∧
+            0 < d ∧ (∀ (j : Fin n), d * v j ≤ K j o) ∧ ∀ (N : ℕ), (K ^ N) o o ≤ SecondTerm.Transfer.mass m (m ^ 2) N
+def SecondTerm.UpperData : ℕ → ℝ → Prop :=
+fun m p =>
+  ∃ n K o v,
+    (∀ (i j : Fin n), 0 ≤ K i j) ∧
+      (∀ (i : Fin n), 0 ≤ v i) ∧
+        0 < v o ∧ 0 ≤ p ∧ K.mulVec v = p • v ∧ ∀ (N : ℕ), SecondTerm.Transfer.mass m (m ^ 2) N ≤ (K ^ N) o o
+def SecondTerm.PeakInput : {Ω : Type} →
+  [inst : MeasurableSpace Ω] → MeasureTheory.Measure Ω → (Ω → ℝ) → (ℕ → ℝ) → Prop :=
+fun {Ω} [MeasurableSpace Ω] μ w p =>
+  ∃ a q g v ε δ,
+    (∀ (m : ℕ), ∀ i ∈ a.allIdx m, q m i ∈ Set.Icc 0 1) ∧
+      SecondTerm.Tails.Control μ w (SecondTerm.Grid.grid a.above a.N q)
+          (SecondTerm.Grid.grid a.below a.N (SecondTerm.Grid.Window.complement q)) g ∧
+        (∀ᶠ (m : ℕ) in Filter.atTop,
+            SecondTerm.Perturbation.SpectralControl (p m) (SecondTerm.Weights.baseVal m) (v m) δ (ε m)) ∧
+          Filter.Tendsto (fun m => √↑m / SecondTerm.Weights.baseVal m * ε m ^ 2) Filter.atTop (nhds 0) ∧
+            Filter.Tendsto (fun m => √↑m * (v m - a.net q m)) Filter.atTop (nhds 0)
+def SecondTerm.SignInput : {Ω : Type} →
+  [inst : MeasurableSpace Ω] →
+    MeasureTheory.Measure Ω → (Ω → SecondTerm.Sign.Path) → (Ω → SecondTerm.Sign.Path) → Prop :=
+fun {Ω} [MeasurableSpace Ω] μ r b =>
+  (∀ᵐ (ω : Ω) ∂μ, SecondTerm.Sign.bounded (SecondTerm.Sign.plus (r ω) (b ω))) ∧
+    (∀ᵐ (ω : Ω) ∂μ, SecondTerm.Sign.bounded (SecondTerm.Sign.minus (r ω) (b ω))) ∧
+      MeasureTheory.Integrable (fun ω => SecondTerm.Sign.top (SecondTerm.Sign.plus (r ω) (b ω))) μ ∧
+        MeasureTheory.Integrable (fun ω => SecondTerm.Sign.top (SecondTerm.Sign.minus (r ω) (b ω))) μ ∧
+          SecondTerm.Free.LowerTail ∧
+            (SecondTerm.Free.WeakLower μ fun ω => SecondTerm.Sign.top (SecondTerm.Sign.plus (r ω) (b ω))) ∧
+              SecondTerm.Free.WeakLower μ fun ω => SecondTerm.Sign.top (SecondTerm.Sign.minus (r ω) (b ω))
+SecondTerm.reduction {Ω : Type} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} {b g : Ω → SecondTerm.Sign.Path}
+  [MeasureTheory.IsProbabilityMeasure μ] {p q : ℕ → ℝ} (hb : SecondTerm.TwoSided μ b) (hg : SecondTerm.TwoSided μ g)
+  (bi : ProbabilityTheory.IndepFun b g μ) (mb : Measurable b) (mg : Measurable g)
+  (sg : SecondTerm.SignInput μ (fun ω => SecondTerm.Sign.reflect (g ω)) b)
+  (hl : ∀ᶠ (m : ℕ) in Filter.atTop, SecondTerm.LowerData m (p m))
+  (hu : ∀ᶠ (m : ℕ) in Filter.atTop, SecondTerm.UpperData m (q m))
+  (lp : SecondTerm.PeakInput μ (SecondTerm.Functional b g) p)
+  (up : SecondTerm.PeakInput μ (SecondTerm.Functional b g) q) : SecondTerm.MainClaim
+SecondTerm.Model.motions_exist :
+  ∃ Ω x μ x_1 y,
+    MeasureTheory.IsProbabilityMeasure μ ∧
+      SecondTerm.TwoSided μ x_1 ∧
+        SecondTerm.TwoSided μ y ∧ ProbabilityTheory.IndepFun x_1 y μ ∧ Measurable x_1 ∧ Measurable y
+SecondTerm.Walk.compact_limit :
+  MeasureTheory.TendstoInDistribution SecondTerm.Walk.free Filter.atTop SecondTerm.Walk.brownian
+    (fun x => SecondTerm.Walk.law.prod SecondTerm.Walk.law) SecondTerm.Model.Q
+SecondTerm.Walk.limit_value (ω : SecondTerm.Model.Plane) (t : ↑SecondTerm.Walk.Time) :
+  (SecondTerm.Walk.brownian ω).1 t = SecondTerm.Sign.reflect (SecondTerm.Model.double ω) ↑t ∧
+    (SecondTerm.Walk.brownian ω).2 t = SecondTerm.Model.double (Prod.swap ω) ↑t
+SecondTerm.Envelope.running_integrable {Ω : Type} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} {X : NNReal → Ω → ℝ}
+  [MeasureTheory.IsProbabilityMeasure μ] (h : ProbabilityTheory.IsBrownianReal X μ) (u : NNReal) :
+  MeasureTheory.Integrable (fun ω => ⨆ s, X (↑s) ω) μ
+def SecondTerm.Model.FiniteMean : Prop :=
+∀ (s : Finset ℝ),
+  ∫ (ω : SecondTerm.Model.Space), SecondTerm.Envelope.peak 0 s (SecondTerm.Model.Y ω) ∂SecondTerm.Model.prob ≤ 0
+SecondTerm.Model.strict (h : SecondTerm.Model.FiniteMean) :
+  0 <
+    -∫ (ω : SecondTerm.Model.Space),
+        SecondTerm.Functional SecondTerm.Model.b SecondTerm.Model.g ω ∂SecondTerm.Model.prob
+SecondTerm.Heat.ceiling {h H : ℕ} (e : h ≤ H) (n i : ℕ) :
+  SecondTerm.Heat.killed H n i - SecondTerm.Heat.killed h n i ≤ ↑(H - h) * (2 / √(↑n + 1))
+SecondTerm.Walls.kernel_norm {h H d b n : ℕ} (l : h ≤ b) (r : b ≤ H) (e : H ≤ d) {ε : ℝ} (pos : 0 ≤ ε)
+  {K : SecondTerm.Walls.Mat d} (low : ∀ (i j : SecondTerm.Walls.State d), SecondTerm.Walls.block d h n i j - ε ≤ K i j)
+  (high : ∀ (i j : SecondTerm.Walls.State d), K i j ≤ SecondTerm.Walls.block d H n i j + ε)
+  (x : SecondTerm.Walls.Hilb d) :
+  ‖((Matrix.toLpLin 2 2) (K - SecondTerm.Walls.block d b n)) x‖ ≤ SecondTerm.Walls.budget d h H n ε * ‖x‖
+SecondTerm.Minor.minorize {h n : ℕ} (c : SecondTerm.Strip.lam h 1 ^ n ≤ 1 / 16) (i j : SecondTerm.Walls.State h) :
+  SecondTerm.Strip.lam h 1 ^ n / (2 * SecondTerm.Weights.width h ^ 3) ≤ (SecondTerm.Strip.band h ^ n) i j
+SecondTerm.Walls.linearization {r : SecondTerm.Walls.Range} {k : ℕ → ℕ} {K : (m : ℕ) → SecondTerm.Walls.Mat (k m)}
+  (b : SecondTerm.Walls.Between r K) (p : ∀ᶠ (m : ℕ) in Filter.atTop, SecondTerm.Perron.positive (K m)) :
+  Filter.Tendsto
+    (fun m =>
+      √↑m * (SecondTerm.Walls.price K m / SecondTerm.Weights.baseVal m - 1) -
+        √↑m / SecondTerm.Weights.baseVal m * SecondTerm.Walls.impact K m)
+    Filter.atTop (nhds 0)
+structure SecondTerm.Walls.Sandwich (r : SecondTerm.Walls.Range) (L : (m : ℕ) → SecondTerm.Walls.Mat (r.lo m))
+  (U : (m : ℕ) → SecondTerm.Walls.Mat (m + 1)) : Prop
+number of parameters: 3
+fields:
+  SecondTerm.Walls.Sandwich.narrow : SecondTerm.Walls.Between r L
+  SecondTerm.Walls.Sandwich.wide : SecondTerm.Walls.Between r U
+  SecondTerm.Walls.Sandwich.pos : ∀ᶠ (m : ℕ) in Filter.atTop, SecondTerm.Perron.positive (U m)
+  SecondTerm.Walls.Sandwich.below : ∀ᶠ (m : ℕ) in Filter.atTop,
+      ∀ (N : ℕ), (L m ^ N) 0 0 ≤ SecondTerm.Transfer.mass m (m ^ 2) N
+  SecondTerm.Walls.Sandwich.above : ∀ᶠ (m : ℕ) in Filter.atTop,
+      ∀ (N : ℕ), SecondTerm.Transfer.mass m (m ^ 2) N ≤ (U m ^ N) 0 0
+constructor:
+  SecondTerm.Walls.Sandwich.mk {r : SecondTerm.Walls.Range} {L : (m : ℕ) → SecondTerm.Walls.Mat (r.lo m)}
+    {U : (m : ℕ) → SecondTerm.Walls.Mat (m + 1)} (narrow : SecondTerm.Walls.Between r L)
+    (wide : SecondTerm.Walls.Between r U) (pos : ∀ᶠ (m : ℕ) in Filter.atTop, SecondTerm.Perron.positive (U m))
+    (below : ∀ᶠ (m : ℕ) in Filter.atTop, ∀ (N : ℕ), (L m ^ N) 0 0 ≤ SecondTerm.Transfer.mass m (m ^ 2) N)
+    (above : ∀ᶠ (m : ℕ) in Filter.atTop, ∀ (N : ℕ), SecondTerm.Transfer.mass m (m ^ 2) N ≤ (U m ^ N) 0 0) :
+    SecondTerm.Walls.Sandwich r L U
+def SecondTerm.Walls.PeakEstimate : {k : ℕ → ℕ} → ((m : ℕ) → SecondTerm.Walls.Mat (k m)) → Prop :=
+fun {k} K =>
+  ∃ a q g,
+    (∀ (m : ℕ), ∀ i ∈ a.allIdx m, q m i ∈ Set.Icc 0 1) ∧
+      SecondTerm.Tails.Control SecondTerm.Model.prob (SecondTerm.Functional SecondTerm.Model.b SecondTerm.Model.g)
+          (SecondTerm.Grid.grid a.above a.N q) (SecondTerm.Grid.grid a.below a.N (SecondTerm.Grid.Window.complement q))
+          g ∧
+        Filter.Tendsto (fun m => √↑m * (SecondTerm.Walls.impact K m - a.net q m)) Filter.atTop (nhds 0)
+SecondTerm.Walls.reduction {r : SecondTerm.Walls.Range} {L : (m : ℕ) → SecondTerm.Walls.Mat (r.lo m)}
+  {U : (m : ℕ) → SecondTerm.Walls.Mat (m + 1)} (sand : SecondTerm.Walls.Sandwich r L U)
+  (lower : SecondTerm.Walls.PeakEstimate L) (upper : SecondTerm.Walls.PeakEstimate U)
+  (sign : SecondTerm.Model.FiniteMean) : SecondTerm.MainClaim
+'SecondTerm.Walls.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+SecondTerm.Seams.tile_necessary {a q : SecondTerm.Seams.Bits} {N L l m : ℕ} {b r t u : ℤ}
+  (s : SecondTerm.Local.Scales (↑m) b r t u) (v : SecondTerm.Encoding.Valid N a q)
+  (jump : SecondTerm.Counting.GapWords N m a q) (size : 8 * m ≤ L) (incl : l + L ≤ N)
+  (g : SecondTerm.Seams.Good a q l L m t u) : SecondTerm.Seams.Upper a q l L m b r t u
+SecondTerm.Seams.tile_sufficient {a q : SecondTerm.Seams.Bits} {N L m : ℕ} {b r t u : ℤ}
+  (s : SecondTerm.Local.Scales (↑m) b r t u) (size : 2 * m ≤ L) (v : SecondTerm.Encoding.Valid (N * L) a q)
+  (tiles : ∀ k < N, SecondTerm.Seams.Lower a q (k * L) L m b r t u) : SecondTerm.Counting.GapWords (N * L) m a q
+SecondTerm.Tape.transfer {L d : ℕ} (R : SecondTerm.Tape.Rule L) (N : ℕ) (x y : SecondTerm.Walls.State d) :
+  (SecondTerm.Tape.kernel d R ^ N) x y = SecondTerm.Tape.weight fun w => SecondTerm.Tape.route R N w x y
+SecondTerm.Tape.below {L m d : ℕ} {b r t u : ℤ} (s : SecondTerm.Local.Scales (↑m) b r t u) (size : 2 * m ≤ L)
+  (lo : ↑d = b - 20 * t) (N : ℕ) :
+  (SecondTerm.Tape.kernel d (SecondTerm.Tape.lowerRule m b r t u) ^ N) 0 0 ≤ SecondTerm.Transfer.mass m L N
+SecondTerm.Tape.above {L m : ℕ} {b r t u : ℤ} (s : SecondTerm.Local.Scales (↑m) b r t u) (size : 8 * m ≤ L) (N : ℕ) :
+  SecondTerm.Transfer.mass m L N ≤ (SecondTerm.Tape.kernel (m + 1) (SecondTerm.Tape.upperRule m b r t u) ^ N) 0 0
+SecondTerm.Concentration.bad_bound {m t u : ℕ} {r b : ℤ} (s : SecondTerm.Local.Scales (↑m) b r ↑t ↑u) (L : ℕ) :
+  SecondTerm.Tape.bad L m ↑t ↑u ≤
+    4 * (↑L + 1) ^ 2 * (SecondTerm.Concentration.bound (10 * m) t + SecondTerm.Concentration.bound (100 * t) u)
+SecondTerm.Choice.rare : SecondTerm.Choice.settings.rare
+SecondTerm.Choice.sandwich :
+  SecondTerm.Walls.Sandwich SecondTerm.Choice.settings.walls SecondTerm.Choice.settings.lower
+    SecondTerm.Choice.settings.upper
+'SecondTerm.Choice.sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+SecondTerm.Choice.lower_data :
+  ∀ᶠ (m : ℕ) in Filter.atTop, SecondTerm.LowerData m (SecondTerm.Walls.price SecondTerm.Choice.settings.lower m)
+SecondTerm.Choice.upper_data :
+  ∀ᶠ (m : ℕ) in Filter.atTop, SecondTerm.UpperData m (SecondTerm.Walls.price SecondTerm.Choice.settings.upper m)
+SecondTerm.Choice.linear_low :
+  Filter.Tendsto
+    (fun m =>
+      √↑m * (SecondTerm.Walls.price SecondTerm.Choice.settings.lower m / SecondTerm.Weights.baseVal m - 1) -
+        √↑m / SecondTerm.Weights.baseVal m * SecondTerm.Walls.impact SecondTerm.Choice.settings.lower m)
+    Filter.atTop (nhds 0)
+SecondTerm.Choice.linear_high :
+  Filter.Tendsto
+    (fun m =>
+      √↑m * (SecondTerm.Walls.price SecondTerm.Choice.settings.upper m / SecondTerm.Weights.baseVal m - 1) -
+        √↑m / SecondTerm.Weights.baseVal m * SecondTerm.Walls.impact SecondTerm.Choice.settings.upper m)
+    Filter.atTop (nhds 0)
+SecondTerm.Choice.reduction (l : SecondTerm.Walls.PeakEstimate SecondTerm.Choice.settings.lower)
+  (h : SecondTerm.Walls.PeakEstimate SecondTerm.Choice.settings.upper) (s : SecondTerm.Model.FiniteMean) :
+  SecondTerm.MainClaim
+'SecondTerm.Choice.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+SecondTerm.Choice.first_order :
+  ∃ ρ, SecondTerm.Growth.Rate ρ ∧ Filter.Tendsto (fun m => ↑m ^ 2 * (4 - ρ m)) Filter.atTop (nhds (16 * Real.pi ^ 2))
+'SecondTerm.Choice.first_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+SecondTerm.Choice.brackets {ρ : ℕ → ℝ} (hr : SecondTerm.Growth.Rate ρ) :
+  ∃ l u,
+    Filter.Tendsto l Filter.atTop (nhds 0) ∧
+      Filter.Tendsto u Filter.atTop (nhds 0) ∧
+        ∀ᶠ (m : ℕ) in Filter.atTop,
+          SecondTerm.Choice.scaledForm SecondTerm.Choice.settings.lower m + l m ≤ SecondTerm.Choice.residual ρ m ∧
+            SecondTerm.Choice.residual ρ m ≤ SecondTerm.Choice.scaledForm SecondTerm.Choice.settings.upper m + u m
+'SecondTerm.Choice.brackets' depends on axioms: [propext, Classical.choice, Quot.sound]
+SecondTerm.Heat.pair_limit (d e : ℕ) : Filter.Tendsto (SecondTerm.Heat.pair d e) Filter.atTop (nhds (4 * ↑d * ↑e))
+SecondTerm.Excursion.cylinder_limit {m : ℕ} (x y : SecondTerm.Tape.Word m) :
+  Filter.Tendsto (SecondTerm.Excursion.windowMass x y) Filter.atTop
+    (nhds (SecondTerm.Excursion.harmonic x * SecondTerm.Excursion.harmonic y))
+SecondTerm.Excursion.pushforward {m : ℕ} (v : SecondTerm.Tape.Word m) :
+  (SecondTerm.Tape.weight fun w => SecondTerm.Excursion.reflect w = v) = SecondTerm.Excursion.harmonic v
+SecondTerm.Excursion.maximum_mean {m r : ℕ} (hr : r ≤ m) :
+  (SecondTerm.Excursion.mean fun a =>
+      SecondTerm.Excursion.mean fun b =>
+        SecondTerm.Excursion.maximum m r (SecondTerm.Excursion.reflect a, SecondTerm.Excursion.reflect b)) ≤
+    4
+SecondTerm.Excursion.endpoint_moment {m r : ℕ} (h : r ≤ m) :
+  (SecondTerm.Excursion.mean fun w =>
+      ↑(SecondTerm.Excursion.path (SecondTerm.Excursion.coord false) (SecondTerm.Excursion.reflect w) r) ^ 2) ≤
+    10 * ↑r
+SecondTerm.Excursion.clipped_bound {m r K : ℕ} {c D : ℝ} (hc : 0 ≤ c) (hd : 0 ≤ D) (hK : 0 < K) (hr : r ≤ m) :
+  (SecondTerm.Excursion.mean fun a =>
+      SecondTerm.Excursion.mean fun b =>
+        SecondTerm.Free.clip K
+          (c * SecondTerm.Excursion.maximum m r (SecondTerm.Excursion.reflect a, SecondTerm.Excursion.reflect b) + D)) ≤
+    c * 4 + D + c ^ 2 / ↑K * (10 * ↑r)
+'SecondTerm.Excursion.clipped_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+SecondTerm.BridgeLaw.converge :
+  MeasureTheory.TendstoInDistribution SecondTerm.BridgeLaw.sample Filter.atTop SecondTerm.BridgeLaw.brown
+    (fun x => SecondTerm.BridgeLaw.μ.prod SecondTerm.BridgeLaw.μ) SecondTerm.Model.prob
+SecondTerm.BridgeLaw.limit_clip {A K : ℕ} {s : Finset ℝ} (p : 0 < A) (b : SecondTerm.BridgeLaw.window A s)
+  (hk : 0 < K) :
+  ∫ (z : SecondTerm.Model.Space),
+      SecondTerm.Free.clip K (SecondTerm.BridgeLaw.test A s (SecondTerm.BridgeLaw.brown z)) ∂SecondTerm.Model.prob ≤
+    20 / ↑K
+SecondTerm.BridgeLaw.realized_law {A : ℕ} (p : 0 < A) :
+  MeasureTheory.Measure.map (SecondTerm.BridgeLaw.realized A) SecondTerm.Model.prob =
+    MeasureTheory.Measure.map SecondTerm.BridgeLaw.brown SecondTerm.Model.prob
+SecondTerm.BridgeLaw.finite_mean : SecondTerm.Model.FiniteMean
+'SecondTerm.BridgeLaw.finite_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+SecondTerm.BridgeLaw.integrable :
+  MeasureTheory.Integrable (SecondTerm.Functional SecondTerm.Model.b SecondTerm.Model.g) SecondTerm.Model.prob
+SecondTerm.BridgeLaw.beta_pos : 0 < SecondTerm.BridgeLaw.beta
+'SecondTerm.BridgeLaw.beta_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+SecondTerm.BridgeLaw.constant_exists : ∃ b, SecondTerm.ModelValue b ∧ 0 < b
+SecondTerm.BridgeLaw.remaining (l : SecondTerm.Walls.PeakEstimate SecondTerm.Choice.settings.lower)
+  (u : SecondTerm.Walls.PeakEstimate SecondTerm.Choice.settings.upper) : SecondTerm.MainClaim
+'SecondTerm.BridgeLaw.remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+SecondTerm.Ceiling.prefix_law {m : ℕ} (v : SecondTerm.Tape.Word m) (n h : ℕ) :
+  ∑ w, SecondTerm.Ceiling.law h (Fin.append v w) = SecondTerm.Ceiling.law h v
+SecondTerm.Ceiling.two_side_limit {a k l : ℕ → ℕ} (s : SecondTerm.Weights.scale a) (t : SecondTerm.Weights.scale k)
+  (e : Filter.Tendsto (fun m => ↑(l m) / ↑m ^ 2) Filter.atTop (nhds 0)) :
+  Filter.Tendsto
+    (fun m =>
+      ∑ v,
+        ∑ w,
+          |SecondTerm.Ceiling.law (a m) v * SecondTerm.Ceiling.law (k m) w -
+              SecondTerm.Excursion.harmonic v * SecondTerm.Excursion.harmonic w|)
+    Filter.atTop (nhds 0)
+SecondTerm.BridgeLaw.max_error {r : ℕ} (A : ℕ) (d : 0 < r) {z : SecondTerm.BridgeLaw.Draw × SecondTerm.BridgeLaw.Draw}
+  (h : SecondTerm.BridgeLaw.valid z.1 ∧ SecondTerm.BridgeLaw.valid z.2) :
+  |SecondTerm.BridgeLaw.top A (SecondTerm.BridgeLaw.sample ((A + 1) * r) z) -
+        (SecondTerm.BridgeLaw.fac ((A + 1) * r))⁻¹ *
+          SecondTerm.BridgeLaw.maxD A r (SecondTerm.BridgeLaw.couple ((A + 1) * r) z)| ≤
+    (SecondTerm.BridgeLaw.fac ((A + 1) * r))⁻¹ * 8
+SecondTerm.Ceiling.compact_limit {a k : ℕ → ℕ} (s : SecondTerm.Weights.scale a) (t : SecondTerm.Weights.scale k) (A : ℕ)
+  (f : BoundedContinuousFunction ℝ ℝ) (C B : ℝ) (c : 0 ≤ C) (b : ∀ (x : ℝ), |f x| ≤ B)
+  (h : ∀ (x y : ℝ), |f x - f y| ≤ C * |x - y|) :
+  Filter.Tendsto (fun m => SecondTerm.Ceiling.expectation A (a m) (k m) (m / 2) ⇑f) Filter.atTop
+    (nhds (∫ (ω : SecondTerm.Model.Space), f (SecondTerm.BridgeLaw.compactW A ω) ∂SecondTerm.Model.prob))
+'SecondTerm.Ceiling.compact_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+SecondTerm.BridgeLaw.exhaustive :
+  Filter.Tendsto (fun A => ∫ (ω : SecondTerm.Model.Space), SecondTerm.BridgeLaw.compactW A ω ∂SecondTerm.Model.prob)
+    Filter.atTop (nhds (-SecondTerm.BridgeLaw.beta))
+'SecondTerm.BridgeLaw.exhaustive' depends on axioms: [propext, Classical.choice, Quot.sound]
+SecondTerm.Far.penalty_mean {n r : ℕ} {K : ℝ} (h j : ℕ) (e : r ≤ n) (d : 0 < r) (p : 0 < K) :
+  ∑ w, SecondTerm.Ceiling.law h w * SecondTerm.Far.penalty j r K w ≤
+    (SecondTerm.Strip.lam h 1 ^ n)⁻¹ * (√↑r * SecondTerm.Far.budget j K)
+SecondTerm.Far.second_moment {r : ℕ} (h k A : ℕ) (d : 0 < r) :
+  (SecondTerm.Ceiling.expectation A h k r fun x => x ^ 2) ≤
+    ((SecondTerm.Strip.lam h 1 ^ SecondTerm.BridgeLaw.len A r)⁻¹ +
+        (SecondTerm.Strip.lam k 1 ^ SecondTerm.BridgeLaw.len A r)⁻¹) *
+      (2 * SecondTerm.Far.coeff A)
+SecondTerm.Far.compact_mean {a k : ℕ → ℕ} (s : SecondTerm.Weights.scale a) (t : SecondTerm.Weights.scale k) (A : ℕ) :
+  Filter.Tendsto (fun m => SecondTerm.Ceiling.expectation A (a m) (k m) (m / 2) id) Filter.atTop
+    (nhds (∫ (ω : SecondTerm.Model.Space), SecondTerm.BridgeLaw.compactW A ω ∂SecondTerm.Model.prob))
+'SecondTerm.Far.compact_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+SecondTerm.Far.localize {a k : ℕ → ℕ} (s : SecondTerm.Weights.scale a) (t : SecondTerm.Weights.scale k) {δ : ℝ}
+  (p : 0 < δ) :
+  ∀ᶠ (A : ℕ) (m : ℕ) in Filter.atTop,
+    ∀ (x y : ℕ),
+      x ≤ m ^ 2 →
+        y ≤ m ^ 2 →
+          SecondTerm.BridgeLaw.len (SecondTerm.Far.radius A) (m / 2) ≤ x →
+            SecondTerm.BridgeLaw.len (SecondTerm.Far.radius A) (m / 2) ≤ y →
+              ∀ (f : SecondTerm.Far.Pair x y → ℝ),
+                SecondTerm.Far.covers (SecondTerm.Far.radius A) (m / 2) f →
+                  ∀ (g : ℝ → ℝ),
+                    (∀ (u v : ℝ), |g u - g v| ≤ |u - v|) →
+                      |(SecondTerm.Far.pair (a m) (k m) fun z => g (SecondTerm.Far.norm (m / 2) * f z)) -
+                            SecondTerm.Ceiling.expectation (SecondTerm.Far.radius A) (a m) (k m) (m / 2) g| <
+                        δ
+SecondTerm.Far.uniform_limit {a k : ℕ → ℕ} (s : SecondTerm.Weights.scale a) (t : SecondTerm.Weights.scale k) {δ : ℝ}
+  (p : 0 < δ) :
+  ∀ᶠ (A : ℕ) (m : ℕ) in Filter.atTop,
+    ∀ (x y : ℕ),
+      x ≤ m ^ 2 →
+        y ≤ m ^ 2 →
+          SecondTerm.BridgeLaw.len (SecondTerm.Far.radius A) (m / 2) ≤ x →
+            SecondTerm.BridgeLaw.len (SecondTerm.Far.radius A) (m / 2) ≤ y →
+              ∀ (f : SecondTerm.Far.Pair x y → ℝ),
+                SecondTerm.Far.covers (SecondTerm.Far.radius A) (m / 2) f →
+                  |(SecondTerm.Far.pair (a m) (k m) fun z => SecondTerm.Far.norm (m / 2) * f z) -
+                        -SecondTerm.BridgeLaw.beta| <
+                    δ
+'SecondTerm.Far.uniform_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+SecondTerm.Far.long_limit {a k l n : ℕ → ℕ} (s : SecondTerm.Weights.scale a) (t : SecondTerm.Weights.scale k)
+  (f : (m : ℕ) → SecondTerm.Far.Pair (l m) (n m) → ℝ) (size : ∀ᶠ (m : ℕ) in Filter.atTop, l m ≤ m ^ 2 ∧ n m ≤ m ^ 2)
+  (span :
+    ∀ (A : ℕ),
+      ∀ᶠ (m : ℕ) in Filter.atTop,
+        SecondTerm.BridgeLaw.len A (m / 2) ≤ l m ∧
+          SecondTerm.BridgeLaw.len A (m / 2) ≤ n m ∧ SecondTerm.Far.covers A (m / 2) (f m)) :
+  Filter.Tendsto (fun m => SecondTerm.Far.pair (a m) (k m) fun z => SecondTerm.Far.norm (m / 2) * f m z) Filter.atTop
+    (nhds (-SecondTerm.BridgeLaw.beta))
+'SecondTerm.Far.long_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+SecondTerm.Peak.score_error {l n N i m r : ℕ} (w : SecondTerm.Tape.Word N) (s : SecondTerm.Tape.atN w l = (true, true))
+  (e : l + 1 + n = N) (d : 0 < m) (b : r ≤ m) (a : SecondTerm.Seams.interior 0 N m i) :
+  have p := SecondTerm.Excursion.path SecondTerm.Excursion.step w (l + 1);
+  have v := SecondTerm.Far.value r (SecondTerm.Peak.sides w l n) (SecondTerm.Peak.rel l i);
+  4 * ↑p + 2 * v - 8 ≤ ↑(SecondTerm.Peak.raw w r i) ∧ ↑(SecondTerm.Peak.raw w r i) ≤ 4 * ↑p + 2 * v
+SecondTerm.Peak.passes_of_score {l n N m r : ℕ} (w : SecondTerm.Tape.Word N)
+  (s : SecondTerm.Tape.atN w l = (true, true)) (e : l + 1 + n = N) (d : 0 < m) (b : r ≤ m) (x t : ℤ)
+  (u :
+    4 * (↑x + ↑(SecondTerm.Excursion.path SecondTerm.Excursion.step w (l + 1))) +
+        2 * SecondTerm.Peak.window m r (SecondTerm.Peak.sides w l n) ≤
+      ↑m + ↑t) :
+  SecondTerm.Tape.passes m (↑r) t x ((SecondTerm.Peak.code N) w)
+SecondTerm.Peak.score_of_passes {l n N m r : ℕ} (w : SecondTerm.Tape.Word N)
+  (s : SecondTerm.Tape.atN w l = (true, true)) (e : l + 1 + n = N) (d : 0 < m) (b : r ≤ m) (p : 8 * m ≤ N) (x t : ℤ)
+  (u : SecondTerm.Tape.passes m (↑r) t x ((SecondTerm.Peak.code N) w)) :
+  4 * (↑x + ↑(SecondTerm.Excursion.path SecondTerm.Excursion.step w (l + 1))) +
+      2 * SecondTerm.Peak.window m r (SecondTerm.Peak.sides w l n) ≤
+    ↑m + ↑t + 8
+SecondTerm.Peak.observed_limit {a k : ℕ → ℕ} (s : SecondTerm.Weights.scale a) (t : SecondTerm.Weights.scale k) {δ : ℝ}
+  (p : 0 < δ) :
+  ∃ C,
+    ∀ᶠ (m : ℕ) in Filter.atTop,
+      ∀ (l n : ℕ),
+        l + 1 + n = m ^ 2 →
+          C * m ≤ l →
+            C * m ≤ n →
+              |SecondTerm.Far.pair (a m) (k m) (SecondTerm.Peak.observed m l n) - -SecondTerm.BridgeLaw.beta| < δ
+'SecondTerm.Peak.observed_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+SecondTerm.Peak.peak_uniform {a k : ℕ → ℕ} (s : SecondTerm.Weights.scale a) (t : SecondTerm.Weights.scale k) {δ : ℝ}
+  (p : 0 < δ) :
+  ∀ᶠ (m : ℕ) in Filter.atTop,
+    ∀ (l n : ℕ),
+      l + 1 + n = m ^ 2 →
+        |↑m ^ 3 * SecondTerm.Weights.peak (a m) (k m) l n / SecondTerm.Weights.baseVal m - 32 * Real.pi ^ 2| < δ
+SecondTerm.Peak.height_error (up : Bool) (D : ℕ) (a x : ℝ) {q : ℝ} (p : 0 ≤ q) :
+  |2 * q * SecondTerm.Peak.quantity up D a x - SecondTerm.Peak.capped up (2 * q * ↑D) (q * x)| ≤ q / 2 * (4 + |a|)
+'SecondTerm.Peak.height_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+SecondTerm.Peak.parts_sub : SecondTerm.Peak.massPart true - SecondTerm.Peak.massPart false = SecondTerm.BridgeLaw.beta
+SecondTerm.Peak.parts_uniform {a k : ℕ → ℕ} {c : ℕ → ℝ} (s : SecondTerm.Weights.scale a)
+  (t : SecondTerm.Weights.scale k) (up : Bool) (v : Filter.Tendsto c Filter.atTop Filter.atTop) {δ : ℝ} (p : 0 < δ) :
+  ∃ C,
+    ∀ᶠ (m : ℕ) in Filter.atTop,
+      ∀ (l n : ℕ),
+        l + 1 + n = m ^ 2 →
+          C * m ≤ l →
+            C * m ≤ n →
+              |(SecondTerm.Far.pair (a m) (k m) fun z =>
+                      SecondTerm.Peak.capped up (c m) (SecondTerm.Peak.observed m l n z)) -
+                    SecondTerm.Peak.massPart up| <
+                δ
+SecondTerm.Peak.summand_limit {a k : ℕ → ℕ} {b : ℕ → ℝ} (s : SecondTerm.Weights.scale a)
+  (t : SecondTerm.Weights.scale k) (up : Bool) (v : SecondTerm.Peak.slack b) {δ : ℝ} (p : 0 < δ) :
+  ∃ C,
+    ∀ᶠ (m : ℕ) in Filter.atTop,
+      ∀ (l n : ℕ),
+        l + 1 + n = m ^ 2 →
+          C * m ≤ l →
+            C * m ≤ n →
+              |SecondTerm.Peak.summand up b a k m l n - SecondTerm.Peak.constant * SecondTerm.Peak.massPart up| < δ
+SecondTerm.Peak.total_limit {a k : ℕ → ℕ} {b : ℕ → ℝ} (s : SecondTerm.Weights.scale a) (t : SecondTerm.Weights.scale k)
+  (up : Bool) (v : SecondTerm.Peak.slack b) :
+  Filter.Tendsto (fun m => SecondTerm.Peak.factor m * SecondTerm.Peak.total up b a k m) Filter.atTop
+    (nhds (SecondTerm.Peak.constant * SecondTerm.Peak.massPart up))
+SecondTerm.Peak.prediction_limit (high : Bool) :
+  Filter.Tendsto (fun m => SecondTerm.Peak.factor m * SecondTerm.Peak.prediction high m) Filter.atTop
+    (nhds (SecondTerm.Peak.constant * SecondTerm.BridgeLaw.beta))
+'SecondTerm.Peak.prediction_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+SecondTerm.Peak.conclude {E : ℕ → ℝ}
+  (z : Filter.Tendsto (fun m => SecondTerm.Peak.factor m * E m) Filter.atTop (nhds 0))
+  (low :
+    ∀ᶠ (m : ℕ) in Filter.atTop,
+      SecondTerm.Peak.prediction false m - E m ≤ SecondTerm.Walls.impact SecondTerm.Choice.settings.lower m)
+  (high :
+    ∀ᶠ (m : ℕ) in Filter.atTop,
+      SecondTerm.Walls.impact SecondTerm.Choice.settings.upper m ≤ SecondTerm.Peak.prediction true m + E m) :
+  SecondTerm.MainClaim
+'SecondTerm.Peak.conclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+SecondTerm.Peak.amp_diff {h c k l m d : ℕ} {x y z w : ℤ} (u : SecondTerm.Peak.Close m d h c k l)
+  (a : SecondTerm.Peak.matchEnd d h k x y) (b : SecondTerm.Peak.matchEnd d h k z w) :
+  |SecondTerm.Peak.amp h c x * SecondTerm.Peak.amp h c z - SecondTerm.Peak.amp k l y * SecondTerm.Peak.amp k l w| ≤
+    SecondTerm.Peak.errAmp m d
+SecondTerm.Peak.legal_small {N n h l : ℕ} {w : SecondTerm.Tape.Word N} {k : ℕ} (s : SecondTerm.Peak.first w l n)
+  (b : l + 1 + n = N) (v : h + 2 ≤ k) (f : SecondTerm.Peak.fits h (SecondTerm.Excursion.front w l))
+  (g : SecondTerm.Peak.fits h (SecondTerm.Excursion.back w l n)) :
+  SecondTerm.Tape.Legal (SecondTerm.Peak.start w l k) ((SecondTerm.Peak.code N) w)
+SecondTerm.Peak.legal_big {N n h l : ℕ} {w : SecondTerm.Tape.Word N} {k : ℕ} (s : SecondTerm.Peak.first w l n)
+  (b : l + 1 + n = N) (v : k < h) (a : SecondTerm.Tape.Legal (SecondTerm.Peak.start w l k) ((SecondTerm.Peak.code N) w))
+  (e : 0 ≤ SecondTerm.Peak.start w l k) :
+  SecondTerm.Peak.fits h (SecondTerm.Excursion.front w l) ∧ SecondTerm.Peak.fits h (SecondTerm.Excursion.back w l n)
+SecondTerm.Peak.first_of_pos {N : ℕ} {w : SecondTerm.Tape.Word N} (h : 0 < SecondTerm.Peak.rise w) :
+  ∃ l ∈ Finset.range N, SecondTerm.Peak.first w l (N - 1 - l)
+SecondTerm.Peak.fund_mean (up : Bool) (b : ℕ → ℝ) (a : ℕ → ℕ) (m : ℕ) :
+  (SecondTerm.Excursion.mean fun w => SecondTerm.Peak.fund up b a m w) = SecondTerm.Peak.total up b a a m
+'SecondTerm.Peak.fund_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+SecondTerm.Peak.compare_path {m : ℕ} (r : SecondTerm.Peak.Ready m) (w : SecondTerm.Tape.Word (m ^ 2)) :
+  SecondTerm.Peak.account false m w - SecondTerm.Peak.cost m ≤ SecondTerm.Peak.bill false m w ∧
+    SecondTerm.Peak.bill true m w ≤ SecondTerm.Peak.account true m w + SecondTerm.Peak.cost m
+SecondTerm.Peak.book_bounds {m : ℕ} (r : SecondTerm.Peak.Ready m) :
+  SecondTerm.Peak.prediction false m - SecondTerm.Peak.cost m ≤ SecondTerm.Peak.book false m ∧
+    SecondTerm.Peak.book true m ≤ SecondTerm.Peak.prediction true m + SecondTerm.Peak.cost m
+SecondTerm.Peak.book_eq (high : Bool) (m : ℕ) :
+  SecondTerm.Peak.book high m =
+    SecondTerm.Peak.quad m (SecondTerm.Peak.clean high m) -
+      SecondTerm.Peak.quad m (SecondTerm.Walls.block (m + 1) (m / 4) (m ^ 2))
+SecondTerm.Peak.lower_comparison :
+  ∀ᶠ (m : ℕ) in Filter.atTop,
+    SecondTerm.Peak.prediction false m - (SecondTerm.Peak.cost m + SecondTerm.Peak.penalty m) ≤
+      SecondTerm.Walls.impact SecondTerm.Choice.settings.lower m
+SecondTerm.Peak.upper_comparison :
+  ∀ᶠ (m : ℕ) in Filter.atTop,
+    SecondTerm.Walls.impact SecondTerm.Choice.settings.upper m ≤
+      SecondTerm.Peak.prediction true m + (SecondTerm.Peak.cost m + SecondTerm.Peak.penalty m)
+def SecondTerm.Growth.Rate : (ℕ → ℝ) → Prop :=
+fun ρ => ∀ (m : ℕ), 0 < m → Filter.Tendsto (fun n => ↑(SecondTerm.Growth.count n m) ^ (↑n)⁻¹) Filter.atTop (nhds (ρ m))
+def SecondTerm.Functional : {Ω : Type} → (Ω → SecondTerm.Sign.Path) → (Ω → SecondTerm.Sign.Path) → Ω → ℝ :=
+fun {Ω} b g ω => SecondTerm.Sign.W (SecondTerm.Sign.reflect (g ω)) (b ω)
+SecondTerm.second_order : SecondTerm.MainClaim
+'SecondTerm.second_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking declarations in SecondTerm.Pitman
+Checking declarations in SecondTerm.Encoding
+Checking declarations in SecondTerm.Bijection
+Checking declarations in SecondTerm.Local
+Checking declarations in SecondTerm.Bounds
+Checking declarations in SecondTerm
+Checking declarations in SecondTerm.Vendor.Donsker
+Checking declarations in SecondTerm.Vendor.BrownianTools
+Checking declarations in SecondTerm.Analysis
+Checking declarations in SecondTerm.Comparison
+Checking declarations in SecondTerm.Localization
+Checking declarations in SecondTerm.Sandwich
+Checking declarations in SecondTerm.GrowthRate
+Checking declarations in SecondTerm.Excursions
+Checking declarations in SecondTerm.StrictSign
+Checking declarations in SecondTerm.LocalLimit
+Checking declarations in SecondTerm.TailBounds
+Checking declarations in SecondTerm.PeakScore
+Checking declarations in SecondTerm.PeakSum
+Checking declarations in SecondTerm.PeakPaths
+Checking declarations in SecondTerm.LayerComparison
+Checking declarations in SecondTerm.Main
+Local modules: 22. Theorem declarations, including generated ones: 3399.
+Local axiom declarations: 0. Axioms used transitively by theorems: [propext, Classical.choice, Quot.sound].
+Local declarations with exact type SecondTerm.MainClaim: [SecondTerm.second_order].
+Verified SecondTerm.second_order with exact type SecondTerm.MainClaim.
+OK Audit.lean
+leanchecker --verbose SecondTerm
+replaying SecondTerm
+replaying SecondTerm.Vendor.Donsker
+replaying SecondTerm.Vendor.BrownianTools
+replaying SecondTerm.TailBounds
+replaying SecondTerm.StrictSign
+replaying SecondTerm.Sandwich
+replaying SecondTerm.Pitman
+replaying SecondTerm.PeakSum
+replaying SecondTerm.PeakScore
+replaying SecondTerm.PeakPaths
+replaying SecondTerm.Main
+replaying SecondTerm.LocalLimit
+replaying SecondTerm.Localization
+replaying SecondTerm.Local
+replaying SecondTerm.LayerComparison
+replaying SecondTerm.GrowthRate
+replaying SecondTerm.Excursions
+replaying SecondTerm.Encoding
+replaying SecondTerm.Comparison
+replaying SecondTerm.Bounds
+replaying SecondTerm.Bijection
+replaying SecondTerm.Analysis
+OK kernel replay for local modules.
+Verified SecondTerm.second_order with type SecondTerm.MainClaim and replayed all project modules.
+Finished 2026-12-19T14:37:07.5495412Z
